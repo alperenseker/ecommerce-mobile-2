@@ -66,7 +66,7 @@ class PaymentDetail extends StatelessWidget {
               children: [
                 Text(
                   TTexts.paymentStatus.tr,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
                 TStatusBadge.payment(status: order.paymentStatus),
               ],
@@ -91,7 +91,7 @@ class PaymentDetail extends StatelessWidget {
               label,
               style: emphasize
                   ? theme.textTheme.titleLarge
-                  : theme.textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+                  : theme.textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             ),
           ),
           const SizedBox(width: TSizes.sm),

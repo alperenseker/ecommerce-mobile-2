@@ -5,7 +5,9 @@
 class TImages {
 
   // -- App Logos
-  static const String foresLogo = "assets/logos/logo.png";
+  /// Ekranda doğrudan değil `TAppLogo` ile kullanılır; temaya uyanı o seçer.
+  static const String appLogo = "assets/logos/sieger-kunststoff.png";
+  static const String appLogoOnDark = "assets/logos/sieger-kunststoff-koyu.png";
 
   // -- Home Slider images (background + foreground product layered on top)
   static const String sliderImage1 = "assets/slider/image.png";

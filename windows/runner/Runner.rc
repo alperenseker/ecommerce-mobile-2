@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "kz.fores" "\0"
-            VALUE "FileDescription", "tstore_ecommerce_app" "\0"
+            VALUE "FileDescription", "sieger" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "tstore_ecommerce_app" "\0"
+            VALUE "InternalName", "sieger" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 kz.fores. All rights reserved." "\0"
-            VALUE "OriginalFilename", "tstore_ecommerce_app.exe" "\0"
-            VALUE "ProductName", "tstore_ecommerce_app" "\0"
+            VALUE "OriginalFilename", "sieger.exe" "\0"
+            VALUE "ProductName", "sieger" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

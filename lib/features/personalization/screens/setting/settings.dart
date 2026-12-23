@@ -23,9 +23,9 @@
 /// 🔴 **Kredi limiti satırı herkese çizilmez**: kapı tek yerde,
 /// `common/widgets/credit/credit_limit_section.dart` → `creditSectionVisible()`.
 ///
-/// ⚠️ Dil ve destek satırları `guestMode: false`: misafir de dil
-/// değiştirebiliyor ve desteğe yazabiliyor (ekranın içinde giriş bağlantısı
-/// var). Diğer bütün satırlar misafirde "önce giriş yapın" balonuna düşüyor.
+/// ⚠️ Dil, tema ve destek satırları `guestMode: false`: misafir de dilini ve
+/// temasını değiştirebiliyor, desteğe yazabiliyor (ekranın içinde giriş
+/// bağlantısı var). Diğer bütün satırlar misafirde "önce giriş yapın" balonuna düşüyor.
 library;
 
 import 'package:flutter/material.dart';
@@ -51,10 +51,12 @@ import '../../../shop/controllers/product/compare_controller.dart';
 import '../../../shop/controllers/product/favourites_controller.dart';
 import '../../../shop/screens/compare/compare.dart';
 import '../../../shop/screens/favourites/favourite.dart';
+import '../../controllers/theme_controller.dart';
 import '../../controllers/user_controller.dart';
 import '../../controllers/user_settings_controller.dart';
 import '../address/address.dart';
 import '../profile/profile.dart';
+import 'widgets/theme_picker.dart';
 
 // import 'upload_data.dart'; // "Load Data" ekranı referansta da kapalı
 
@@ -185,6 +187,15 @@ class SettingsScreen extends StatelessWidget {
                   onTap: () => Get.toNamed(TRoutes.language),
                   guestMode: false,
                 ),
+                Obx(
+                  () => TSettingsRow(
+                    icon: Iconsax.brush_2,
+                    title: TTexts.theme.tr,
+                    value: ThemeController.labelKey(ThemeController.instance.themeMode.value).tr,
+                    onTap: TThemePicker.show,
+                    guestMode: false,
+                  ),
+                ),
               ],
             ),
 
@@ -245,7 +256,7 @@ class _IdentityCard extends StatelessWidget {
                   image: image,
                   isNetworkImage: image.isNotEmpty,
                   placeholderIcon: Iconsax.user,
-                  placeholderIconColor: TColors.primary,
+                  placeholderIconColor: TColors.primaryInk(context),
                   width: 56,
                   height: 56,
                   padding: 0,
@@ -277,7 +288,7 @@ class _IdentityCard extends StatelessWidget {
                 Icon(
                   guest ? Iconsax.login : Iconsax.arrow_right_3,
                   size: 18,
-                  color: TColors.primary,
+                  color: TColors.primaryInk(context),
                 ),
               ],
             ),
@@ -385,7 +396,7 @@ class _ShortcutTile extends StatelessWidget {
                   '$count',
                   style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
                 ),
-                child: Icon(icon, size: 22, color: TColors.primary),
+                child: Icon(icon, size: 22, color: TColors.primaryInk(context)),
               ),
               const SizedBox(height: TSizes.sm),
               Text(

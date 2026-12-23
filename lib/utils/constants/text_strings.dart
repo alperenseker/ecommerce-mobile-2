@@ -211,6 +211,12 @@ class TTexts {
   static const String languages = 'Languages';
   static const String searchLanguage = "Search languages...";
 
+  // Görünüm (tema) seçici
+  static const String theme = 'theme';
+  static const String themeSystem = 'themeSystem';
+  static const String themeLight = 'themeLight';
+  static const String themeDark = 'themeDark';
+
   //Profile
 
   static const String profile = "profile";
@@ -296,7 +302,11 @@ class TTexts {
   /// Fiyati misafirden gizli urunde fiyatin yerine gecen metin.
   /// Sunucu boyle urunde Price=0 gonderir; "0" basmak yerine bu kullanilir.
   static const String priceOnRequest = "priceOnRequest";
-  static const String stock = "stock";
+
+  /// Fiyatı olmayan ürün sepete eklenmek istendiğinde; ikincisi sunucunun
+  /// tanınmayan bir sepet hatasında gösterilir.
+  static const String noPriceContactUs = "noPriceContactUs";
+  static const String cartUpdateFailed = "cartUpdateFailed";
   static const String allReview = "allReview";
   static const String noReview = "noReview";
   static const String showLess = "showLess";
@@ -306,7 +316,6 @@ class TTexts {
   static const String comparisonEmpty = "comparisonEmpty";
   static const String comparisonAddProducts = "comparisonAddProducts";
   static const String startShopping = "startShopping";
-  static const String availability = "availability";
   static const String category = "category";
   static const String color = "color";
   static const String size = "size";
@@ -320,7 +329,6 @@ class TTexts {
 
   // Product Specifications
   static const String specifications = "specifications";
-  static const String stockStatus = "stockStatus";
   static const String unitWeight = "unitWeight";
   static const String weightNet = "weightNet";
   static const String weightGross = "weightGross";
@@ -403,9 +411,6 @@ class TTexts {
   static const String orderSuccessSubTitle = "orderSuccessSubTitle";
   static const String orderPlacedSuccess = "orderPlacedSuccess";
   static const String paymentFailed = "paymentFailed";
-  static const String inStock = "inStock";
-  static const String outOfStock = "outOfStock";
-  static const String preOrder = "preOrder";
   static const String typing = "typing";
 
   // -- User credit (admin-managed credit limit)
@@ -522,7 +527,7 @@ class TTexts {
   static const String somethingWrongOrderInfo = "somethingWrongOrderInfo";
 
   // -- GLOBAL Texts
-  static const String appName = "T-Store";
+  static const String appName = "SIEGER";
 
   // -- Authentication Forms
 
@@ -1092,5 +1097,30 @@ class TTexts {
   static const String passwordNumber = "passwordNumber";
   static const String passwordSpecialChar = "passwordSpecialChar";
   static const String phoneRequired = "phoneRequired";
+
+  // ---- FAZ 49 — toplu satış grupları (web'in `bulkSale` çevirileri) ----
+  static const String bulkSale = "bulkSale";
+  static const String bulkShow = "bulkShow";
+  static const String bulkHide = "bulkHide";
+  static const String bulkShowAll = "bulkShowAll";
+  static const String bulkTotal = "bulkTotal";
+  static const String bulkCount = "bulkCount";
+  static const String bulkAddAll = "bulkAddAll";
+  static const String bulkAddSelected = "bulkAddSelected";
+  static const String bulkAdding = "bulkAdding";
+  static const String bulkAdded = "bulkAdded";
+  static const String bulkViewCart = "bulkViewCart";
+  static const String bulkSkipped = "bulkSkipped";
+  static const String bulkUnavailableNote = "bulkUnavailableNote";
+  static const String bulkUnpricedNote = "bulkUnpricedNote";
+  static const String bulkSignInForPrices = "bulkSignInForPrices";
+  static const String bulkMaxQty = "bulkMaxQty";
+  static const String bulkMinQty = "bulkMinQty";
+  static const String bulkQtyStep = "bulkQtyStep";
+  static const String bulkWrongQuantity = "bulkWrongQuantity";
+  static const String bulkReasonQuantity = "bulkReasonQuantity";
+  static const String bulkReasonStock = "bulkReasonStock";
+  static const String bulkReasonUnavailable = "bulkReasonUnavailable";
+  static const String bulkGroupGone = "bulkGroupGone";
 
 }

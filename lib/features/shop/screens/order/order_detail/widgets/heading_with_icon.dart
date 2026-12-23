@@ -14,16 +14,19 @@ class THeadingWithIcon extends StatelessWidget {
     super.key,
     this.icon = Iconsax.add,
     required this.title,
-    this.color = TColors.primary,
+    this.color,
   });
 
   final IconData icon;
   final String title;
-  final Color color;
+
+  /// Boşsa temaya göre indigo.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final dark = THelperFunctions.isDarkMode(context);
+    final ink = color ?? TColors.primaryInk(context);
     return Row(
       children: [
         // TASARIM.md §6: daire ikon yumuşak zeminde; ölçü referanstakinden
@@ -33,14 +36,14 @@ class THeadingWithIcon extends StatelessWidget {
           width: 36,
           height: 36,
           size: TSizes.iconSm,
-          backgroundColor: color.withValues(alpha: 0.1),
-          color: color,
+          backgroundColor: ink.withValues(alpha: 0.1),
+          color: ink,
         ),
         const SizedBox(width: TSizes.sm),
         Expanded(
           child: Text(
             title,
-            style: Theme.of(context).textTheme.titleLarge!.apply(color: dark ? TColors.light : TColors.dark),
+            style: Theme.of(context).textTheme.titleLarge!.apply(color: dark ? TColors.light : TColors.textPrimary),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

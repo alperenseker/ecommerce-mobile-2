@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
+import '../../../../utils/helpers/helper_functions.dart';
 
 /// Köşeleri yuvarlatılmış genel kap.
 ///
@@ -18,7 +19,7 @@ class TRoundedContainer extends StatelessWidget {
   ///   - margin: The margin around the container.
   ///   - child: The widget to be placed inside the container.
   ///   - backgroundColor: The background color of the container.
-  ///   - borderColor: The color of the container's border.
+  ///   - borderColor: The color of the container's border. Verilmezse temaya uyar.
   ///   - showBorder: A flag to determine if the container should have a border.
   const TRoundedContainer({
     super.key,
@@ -28,7 +29,7 @@ class TRoundedContainer extends StatelessWidget {
     this.margin,
     this.showBorder = false,
     this.padding = const EdgeInsets.all(TSizes.md),
-    this.borderColor = TColors.borderPrimary,
+    this.borderColor,
     this.radius = TSizes.cardRadiusLg,
     this.backgroundColor = TColors.white,
   });
@@ -40,11 +41,13 @@ class TRoundedContainer extends StatelessWidget {
   final EdgeInsets? margin;
   final Widget? child;
   final Color backgroundColor;
-  final Color borderColor;
+  final Color? borderColor;
   final bool showBorder;
 
   @override
   Widget build(BuildContext context) {
+    final line =
+        borderColor ?? (THelperFunctions.isDarkMode(context) ? TColors.darkBorder : TColors.borderPrimary);
     return Container(
       width: width,
       height: height,
@@ -53,7 +56,7 @@ class TRoundedContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(radius),
-        border: showBorder ? Border.all(color: borderColor) : null,
+        border: showBorder ? Border.all(color: line) : null,
       ),
       child: child,
     );

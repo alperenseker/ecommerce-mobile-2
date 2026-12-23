@@ -176,7 +176,7 @@ class _VariantListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color border = selected
-        ? TColors.primary
+        ? TColors.primaryInk(context)
         : (dark ? TColors.darkBorder : TColors.borderSecondary);
     final Color bg = selected
         ? TColors.accent

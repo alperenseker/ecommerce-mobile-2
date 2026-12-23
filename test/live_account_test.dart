@@ -16,15 +16,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/common/widgets/credit/credit_limit_section.dart';
-import 'package:tstore_ecommerce_app/data/repositories/address/api_address_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/authentication/api_auth.dart';
-import 'package:tstore_ecommerce_app/data/repositories/authentication/authentication_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/notifications/api_notification_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/user/api_user_settings_repository.dart';
-import 'package:tstore_ecommerce_app/features/personalization/controllers/notifcation_controller.dart';
-import 'package:tstore_ecommerce_app/features/personalization/models/address_model.dart';
-import 'package:tstore_ecommerce_app/features/personalization/models/user_settings_model.dart';
+import 'package:sieger/common/widgets/credit/credit_limit_section.dart';
+import 'package:sieger/data/repositories/address/api_address_repository.dart';
+import 'package:sieger/data/repositories/authentication/api_auth.dart';
+import 'package:sieger/data/repositories/authentication/authentication_repository.dart';
+import 'package:sieger/data/repositories/notifications/api_notification_repository.dart';
+import 'package:sieger/data/repositories/user/api_user_settings_repository.dart';
+import 'package:sieger/features/personalization/controllers/notifcation_controller.dart';
+import 'package:sieger/features/personalization/models/address_model.dart';
+import 'package:sieger/features/personalization/models/user_settings_model.dart';
 
 // ignore_for_file: avoid_print
 

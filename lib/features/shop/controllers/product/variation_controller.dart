@@ -11,7 +11,6 @@ import 'dart:ui';
 
 import 'package:get/get.dart';
 
-import '../../../../utils/constants/text_strings.dart';
 import '../../../../utils/helpers/helper_functions.dart';
 import '../../models/product_model.dart';
 import '../../models/product_variation_model.dart';
@@ -23,19 +22,11 @@ class VariationController extends GetxController {
 
   /// Değişkenler
   RxMap selectedAttributes = {}.obs;
-  RxString variationStockStatus = ''.obs;
   Rx<ProductVariationModel> selectedVariation = ProductVariationModel.empty().obs;
-
-  /// -- Seçili varyasyonun stok durumu
-  void getProductVariationStockStatus() {
-    variationStockStatus.value =
-        selectedVariation.value.stock > 0 ? TTexts.inStock.tr : TTexts.outOfStock.tr;
-  }
 
   /// -- Ürün değişince seçimleri sıfırla
   void resetSelectedAttributes() {
     selectedAttributes.clear();
-    variationStockStatus.value = '';
     selectedVariation.value = ProductVariationModel.empty();
   }
 
@@ -68,8 +59,6 @@ class VariationController extends GetxController {
     }
 
     this.selectedVariation.value = selectedVariation;
-
-    getProductVariationStockStatus();
   }
 
   /// -- Seçilen öznitelikler bir varyasyonun öznitelikleriyle birebir mi

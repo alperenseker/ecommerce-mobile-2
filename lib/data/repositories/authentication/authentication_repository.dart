@@ -1,10 +1,11 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/features/personalization/models/user_model.dart';
+import 'package:sieger/features/personalization/models/user_model.dart';
 
 import '../../../features/authentication/screens/onboarding/onboarding.dart';
 import '../../../features/authentication/screens/welcome/welcome_screen.dart';
+import '../../../features/personalization/controllers/settings_controller.dart';
 import '../../../features/personalization/controllers/user_controller.dart';
 import '../../../features/shop/controllers/product/cart_controller.dart';
 import '../../../features/shop/controllers/product/compare_controller.dart';
@@ -14,6 +15,7 @@ import '../../../home_menu.dart';
 import '../../../routes/routes.dart';
 import '../../../features/authentication/models/company_model.dart';
 import '../../../utils/exceptions/registration_closed_exception.dart';
+import '../../../utils/http/dio_client.dart';
 import '../../../utils/local_storage/storage_utility.dart';
 import '../../../utils/popups/dialogs.dart';
 import 'api_auth.dart';
@@ -49,6 +51,14 @@ class AuthenticationRepository extends GetxController {
 
   String get authToken => customAuthToken.value;
 
+  /// Uygulama çizilmeden ÖNCE (main.dart): depoyu okuyan ilk kişi temiz oturum
+  /// görsün.
+  @override
+  void onInit() {
+    super.onInit();
+    _dropSessionOfOtherServer();
+  }
+
   /// Called from main.dart on app launch
   @override
   void onReady() {
@@ -61,6 +71,29 @@ class AuthenticationRepository extends GetxController {
     screenRedirect();
   }
 
+  /// Kayıtlı oturum başka bir API sunucusundan kalmışsa düşürür.
+  ///
+  /// 🔴 Uygulama fores'in API'sinden ecommerce2'ninkine geçti. Eski jeton yeni
+  /// sunucuda geçmiyor, kullanıcı kimliği o veritabanında yok; oturum
+  /// bırakılsaydı uygulama "girişli" açılır ve her istek reddedilirdi.
+  /// Misafir olarak açılıyor; dil ve tema tercihleri kalıyor.
+  ///
+  /// Yazma sırası önemli değil: `GetStorage` belleği anında, diski arkadan
+  /// günceller.
+  void _dropSessionOfOtherServer() {
+    const key = 'apiBaseUrl';
+    if (deviceStorage.read(key) == THttpClient.baseUrl) return;
+
+    if ((deviceStorage.read('customAuthToken') ?? '') != '') {
+      deviceStorage.remove('customAuthToken');
+      deviceStorage.remove('customUserId');
+      deviceStorage.remove('isCustomAuthUser');
+      deviceStorage.remove('userData');
+      deviceStorage.write('isGuestMode', true);
+    }
+    deviceStorage.write(key, THttpClient.baseUrl);
+  }
+
   /// Function to Show Relevant Screen
   screenRedirect() async {
     // Check if user is logged in via Custom API
@@ -69,6 +102,12 @@ class AuthenticationRepository extends GetxController {
 
       // Fetch User Record
       await UserController.instance.fetchUserRecord();
+
+      // Genel ayarlar misafirken atlanıyor (uç giriş istiyor); jeton
+      // geldiğine göre şimdi çekilir.
+      if (!SettingsController.instance.loading.value) {
+        await SettingsController.instance.fetchSettingDetails();
+      }
 
       // 🔴 Yöneticinin verdiği ticari ayarlar (stok aşımı, kredi, fiyat
       // kategorisi). `await` güvenli: denetleyici hatayı yutup en kısıtlayıcı

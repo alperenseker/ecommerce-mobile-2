@@ -25,7 +25,6 @@ import '../ratings/t_product_rating_text.dart';
 import 'widgets/add_to_cart_button.dart';
 import 'widgets/product_card_pricing_widget.dart';
 import 'widgets/product_sale_tag.dart';
-import 'widgets/product_stock_badge.dart';
 
 class TProductCardHorizontal extends StatelessWidget {
   const TProductCardHorizontal({super.key, required this.product, this.isNetworkImage = true});
@@ -100,17 +99,7 @@ class TProductCardHorizontal extends StatelessWidget {
                     const SizedBox(height: TSizes.xs),
                     TProductRatingText(rating: product.rating ?? 0, reviewsCount: product.reviewsCount ?? 0),
                     const Spacer(),
-                    // Dikey karttaki ile aynı gerekçe: eşit bölüşen iki
-                    // `Flexible` yerine doğal genişlik + gerekirse alt satır.
-                    Wrap(
-                      spacing: TSizes.xs,
-                      runSpacing: TSizes.xs / 2,
-                      crossAxisAlignment: WrapCrossAlignment.end,
-                      children: [
-                        PricingWidget(product: product),
-                        ProductStockBadge(product: product, compact: true),
-                      ],
-                    ),
+                    PricingWidget(product: product),
                     const SizedBox(height: TSizes.xs),
                     ProductCardAddToCartButton(product: product, compact: true),
                   ],

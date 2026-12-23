@@ -109,7 +109,7 @@ class _CartScreenState extends State<CartScreen> {
                       ? const SizedBox.shrink()
                       : IconButton(
                         tooltip: TTexts.clearAll.tr,
-                        icon: const Icon(Iconsax.trash, color: TColors.primary),
+                        icon: Icon(Iconsax.trash, color: TColors.primaryInk(context)),
                         onPressed: controller.clearCartDialog,
                       ),
             ),

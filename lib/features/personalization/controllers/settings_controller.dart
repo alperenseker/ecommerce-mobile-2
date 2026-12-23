@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../data/repositories/authentication/authentication_repository.dart';
 import '../../../data/repositories/settings/api_settings_repository.dart';
 import '../../../utils/constants/text_strings.dart';
 import '../../../utils/popups/loaders.dart';
@@ -25,13 +26,19 @@ class SettingsController extends GetxController {
 
   /// Fetches setting details from the repository
   Future<void> fetchSettingDetails() async {
+    // `GET settings` giriş istiyor: misafir yalnız 401 ve kırmızı bir hata
+    // bildirimi alırdı. Girişe kadar varsayılanlar yeter; giriş yapılınca
+    // `screenRedirect` ayarları çekiyor.
+    if (!AuthenticationRepository.instance.isUserLoggedIn) return;
+
     try {
       loading.value = true;
       final settings = await settingRepository.getSettings();
       this.settings.value = settings;
-      loading.value = false;
     } catch (e) {
       TLoaders.errorSnackBar(title: TTexts.somethingWentWrong.tr, message: e.toString());
+    } finally {
+      loading.value = false;
     }
   }
 }

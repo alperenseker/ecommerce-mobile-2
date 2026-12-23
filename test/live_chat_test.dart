@@ -16,12 +16,12 @@ import 'package:flutter_chat_types/flutter_chat_types.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/data/repositories/authentication/api_auth.dart';
-import 'package:tstore_ecommerce_app/data/repositories/authentication/authentication_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/chat/api_chat_repository.dart';
-import 'package:tstore_ecommerce_app/features/chat/models/chat_model.dart';
-import 'package:tstore_ecommerce_app/features/chat/models/message_model.dart';
-import 'package:tstore_ecommerce_app/utils/constants/enums.dart';
+import 'package:sieger/data/repositories/authentication/api_auth.dart';
+import 'package:sieger/data/repositories/authentication/authentication_repository.dart';
+import 'package:sieger/data/repositories/chat/api_chat_repository.dart';
+import 'package:sieger/features/chat/models/chat_model.dart';
+import 'package:sieger/features/chat/models/message_model.dart';
+import 'package:sieger/utils/constants/enums.dart';
 
 // ignore_for_file: avoid_print
 

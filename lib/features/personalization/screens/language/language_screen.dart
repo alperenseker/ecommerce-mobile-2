@@ -181,9 +181,9 @@ class _SearchField extends StatelessWidget {
         isDense: false,
         constraints: const BoxConstraints(minHeight: _height),
         contentPadding: const EdgeInsets.symmetric(vertical: TSizes.sm + TSizes.xs),
-        prefixIcon: const Padding(
-          padding: EdgeInsets.only(left: TSizes.md, right: TSizes.sm + TSizes.xs),
-          child: Icon(Icons.search, size: 20, color: TColors.primary),
+        prefixIcon: Padding(
+          padding: const EdgeInsets.only(left: TSizes.md, right: TSizes.sm + TSizes.xs),
+          child: Icon(Icons.search, size: 20, color: TColors.primaryInk(context)),
         ),
         prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
         suffixIcon: const SizedBox(width: TSizes.md),

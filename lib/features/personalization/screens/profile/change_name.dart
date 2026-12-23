@@ -35,7 +35,7 @@ class ChangeName extends StatelessWidget {
           children: [
             Text(
               TTexts.changeNameHint.tr,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: TColors.secondaryInk(context)),
             ),
             const SizedBox(height: TSizes.spaceBtwSections),
 

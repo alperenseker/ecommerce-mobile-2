@@ -8,14 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/common/widgets/credit/credit_limit_section.dart';
-import 'package:tstore_ecommerce_app/data/services/notifications/notification_model.dart';
-import 'package:tstore_ecommerce_app/features/personalization/controllers/language_controller.dart';
-import 'package:tstore_ecommerce_app/features/personalization/controllers/notifcation_controller.dart';
-import 'package:tstore_ecommerce_app/features/personalization/models/address_model.dart';
-import 'package:tstore_ecommerce_app/features/personalization/models/user_settings_model.dart';
-import 'package:tstore_ecommerce_app/features/personalization/screens/notification/notifcation_detail_screen.dart';
-import 'package:tstore_ecommerce_app/localization/languages.dart';
+import 'package:sieger/common/widgets/credit/credit_limit_section.dart';
+import 'package:sieger/data/services/notifications/notification_model.dart';
+import 'package:sieger/features/personalization/controllers/language_controller.dart';
+import 'package:sieger/features/personalization/controllers/notifcation_controller.dart';
+import 'package:sieger/features/personalization/models/address_model.dart';
+import 'package:sieger/features/personalization/models/user_settings_model.dart';
+import 'package:sieger/features/personalization/screens/notification/notifcation_detail_screen.dart';
+import 'package:sieger/localization/languages.dart';
 
 NotificationModel _n({
   String id = 'n1',

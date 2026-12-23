@@ -2,7 +2,7 @@
 ///
 /// TASARIM.md §6: beyaz, 12px köşe, 1px `borderSecondary` çerçeve, **gölgesiz**;
 /// görsel açık gri (`lightContainer`) altlıkta 8px köşeyle; kalp/karşılaştır
-/// sağ üstte yuvarlak beyaz düğme; stok **hap** rozet; fiyat `w800`;
+/// sağ üstte yuvarlak beyaz düğme; fiyat `w800`;
 /// "sepete ekle" sakin düğme.
 ///
 /// Yükseklik [TSizes.productCardHeight] ile hizalıdır; artan alanı **görsel**
@@ -31,7 +31,6 @@ import '../ratings/t_product_rating_text.dart';
 import 'widgets/add_to_cart_button.dart';
 import 'widgets/product_card_pricing_widget.dart';
 import 'widgets/product_sale_tag.dart';
-import 'widgets/product_stock_badge.dart';
 
 class TProductCardVertical extends StatelessWidget {
   const TProductCardVertical({super.key, required this.product, this.isNetworkImage = true});
@@ -140,24 +139,10 @@ class TProductCardVertical extends StatelessWidget {
 
             const SizedBox(height: TSizes.sm),
 
-            /// -- Fiyat + stok hapı
+            /// -- Fiyat
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: TSizes.sm),
-              // 🔴 Row DEĞİL Wrap: iki `Flexible` çocuk kalan genişliği EŞİT
-              // bölüşüyordu, oysa stok hapı ihtiyacından fazlasını alıyordu.
-              // Fiyatı gizli ürünlerde (433 üründen 204'ü) "Price on request"
-              // yarısına sığmayıp "Price on re…" diye kırpılıyordu. Wrap ile
-              // ikisi de doğal genişliğini alır, sığmazsa hap alt satıra iner
-              // (üstteki görsel esnek olduğu için bu payı o veriyor).
-              child: Wrap(
-                spacing: TSizes.xs,
-                runSpacing: TSizes.xs / 2,
-                crossAxisAlignment: WrapCrossAlignment.end,
-                children: [
-                  PricingWidget(product: product),
-                  ProductStockBadge(product: product, compact: true),
-                ],
-              ),
+              child: PricingWidget(product: product),
             ),
             const SizedBox(height: TSizes.sm),
 

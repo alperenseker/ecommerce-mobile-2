@@ -382,6 +382,8 @@ class _OrderDetailState extends State<OrderDetail> {
               arguments: {'groupId': order.groupId},
               preventDuplicates: false,
             ),
+            // Kutu iki temada da açık; yazı da koyu indigo kalmalı.
+            style: TextButton.styleFrom(foregroundColor: TColors.primary),
             child: Text(TTexts.viewWholePurchase.tr),
           ),
         ],
@@ -408,7 +410,7 @@ class _OrderDetailState extends State<OrderDetail> {
           if (orderCount > 1) ...[
             Text(
               TTexts.paymentCoversOrders.trParams({'count': '$orderCount'}),
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: TSizes.sm),

@@ -1,8 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../../../data/repositories/authentication/authentication_repository.dart';
 import '../../../data/repositories/user/api_user_settings_repository.dart';
 import '../models/user_settings_model.dart';
+import 'public_settings_controller.dart';
 
 /// Giriş yapan kullanıcının **yönetici tarafından verilen ticari yetkileri**:
 /// stok aşımı, kredi limiti, fiyat kategorisi, özel iskonto.
@@ -21,9 +23,24 @@ class UserSettingsController extends GetxController {
       ? ApiUserSettingsRepository.instance
       : Get.put(ApiUserSettingsRepository());
 
+  AppLifecycleListener? _lifecycleListener;
+
   /// Convenience getters used across cart / checkout / profile.
   bool get canOrderWithoutStock => settings.value.canOrderWithoutStock;
   bool get canBypassPayment => settings.value.canBypassPayment;
+
+  /// Stoksuz sipariş yetkisi, ürünün şirketinde. FAZ 48 — paneldeki "herkes
+  /// stoksuz sipariş verebilir" anahtarı müşterinin şirket satırlarına işlenmiş
+  /// gelir; satır yoksa (misafir) genel ayar ucundan okunur.
+  bool canOrderWithoutStockFor(String erpSource) =>
+      settings.value.canOrderWithoutStockFor(erpSource) ||
+      (!settings.value.hasCompanySettings &&
+          Get.isRegistered<PublicSettingsController>() &&
+          PublicSettingsController.instance.settings.value.orderWithoutStockForAll);
+
+  /// Müşterinin KENDİ yetkisi (genel anahtar hariç): fiyatsız ürünü 0 tutarla
+  /// sipariş etmek için gereken budur.
+  bool hasOwnStockPermissionFor(String erpSource) => settings.value.hasOwnStockPermissionFor(erpSource);
 
   /// Müşterinin gerçekten kendi kredi satırı var mı.
   ///
@@ -42,14 +59,29 @@ class UserSettingsController extends GetxController {
   @override
   void onInit() {
     fetchUserSettings();
+    // FAZ 48 — yetkiler ve genel anahtar panelden uygulama açıkken değişebilir;
+    // sepet gibi, uygulama her ön plana döndüğünde yeniden okunur.
+    _lifecycleListener = AppLifecycleListener(onResume: () => fetchUserSettings(keepOnError: true));
     super.onInit();
   }
 
-  /// Fetch the current user's settings. No-op for guests / logged-out users.
-  Future<void> fetchUserSettings() async {
+  @override
+  void onClose() {
+    _lifecycleListener?.dispose();
+    super.onClose();
+  }
+
+  /// Fetch the current user's settings. Guests have none; for them only the
+  /// public "order without stock" switch is refreshed (FAZ 48).
+  ///
+  /// [keepOnError]: yenileme başarısız olursa eldeki ayarlar korunur — uygulama
+  /// ön plana dönerken ağ kısa süre kopuk olabilir, müşteri kredisini ve
+  /// yetkisini bu yüzden kaybetmesin.
+  Future<void> fetchUserSettings({bool keepOnError = false}) async {
     final userId = AuthenticationRepository.instance.getUserID;
     if (userId.isEmpty) {
       settings.value = UserSettingsModel.empty();
+      if (Get.isRegistered<PublicSettingsController>()) await PublicSettingsController.instance.reload();
       return;
     }
 
@@ -59,7 +91,7 @@ class UserSettingsController extends GetxController {
     } catch (_) {
       // Hata hâlinde güvenli varsayılan korunur — ayar yüzünden uygulama
       // durdurulmaz.
-      settings.value = UserSettingsModel.empty();
+      if (!keepOnError) settings.value = UserSettingsModel.empty();
     } finally {
       loading.value = false;
     }

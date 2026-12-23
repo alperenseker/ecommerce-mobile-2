@@ -12,13 +12,13 @@ flutter_native_splash:
   color: "#FFFFFF"
   
   # Background color for the splash screen in dark mode
-  color_dark: "#272727"
+  color_dark: "#1F232C"
   
   # Image asset for the splash screen
-  image: assets/logos/logo.png
+  image: assets/logos/sieger-kunststoff.png
 
   # Image asset for the splash screen in dark mode
-  image_dark: assets/logos/logo.png
+  image_dark: assets/logos/sieger-kunststoff-koyu.png
 
   # Configuration for Android 12 splash screen
   android_12:
@@ -26,13 +26,16 @@ flutter_native_splash:
     color: "#FFFFFF"
 
     # Background color for the splash screen in dark mode on Android 12
-    color_dark: "#272727"
+    color_dark: "#1F232C"
 
     # Image asset for the splash screen on Android 12
-    image: assets/logos/logo_android12.png
+    image: assets/icon/splash_android12.png
 
     # Image asset for the splash screen in dark mode on Android 12
-    image_dark: assets/logos/logo_android12.png
+    image_dark: assets/icon/splash_android12_dark.png
+
+  # Without this the generator drops the portrait lock from AndroidManifest.xml
+  android_screen_orientation: portrait
 
   # Disable splash screen on the web platform
   web: false

@@ -4,8 +4,8 @@
 /// basılınca indigo. Bir ızgarada 10 dolu indigo düğme ekranı bağırtıyor
 /// (web'de de aynı gerekçeyle `btn--ghost` kullanılıyor).
 ///
-/// Stok kuralı [TProductStock] üzerinden okunur: stok yoksa ve kullanıcının
-/// stoksuz sipariş yetkisi de yoksa düğme **kapalıdır** ve "stokta yok" yazar.
+/// Kural [CartController.isProductOrderable]'da: eklenemeyen üründe düğme aynı
+/// yazıyla soluk ve **kapalı** durur; stok hiçbir yerde yazılmaz (FAZ 48).
 ///
 /// Ürün sepetteyse düğme yerine **miktar adımlayıcısı** çizilir (referanstaki
 /// davranış): kullanıcı ızgaradan çıkmadan adet artırıp azaltabilsin.
@@ -21,10 +21,8 @@ import '../../../../../features/shop/controllers/product/cart_controller.dart';
 import '../../../../../features/shop/models/product_model.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
-import '../../../../../utils/constants/text_strings.dart';
 import '../../../../../utils/helpers/helper_functions.dart';
 import '../../cart/add_remove_cart_button.dart';
-import 'product_stock_badge.dart';
 
 class ProductCardAddToCartButton extends StatelessWidget {
   const ProductCardAddToCartButton({super.key, required this.product, this.compact = false});
@@ -41,7 +39,6 @@ class ProductCardAddToCartButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = THelperFunctions.isDarkMode(context);
-    final orderable = TProductStock.resolve(product).canOrder;
     final cartController = CartController.instance;
 
     return Obx(() {
@@ -68,11 +65,13 @@ class ProductCardAddToCartButton extends StatelessWidget {
           ),
         );
       }
-      return _button(context, dark, orderable);
+      return _button(context, dark, cartController);
     });
   }
 
-  Widget _button(BuildContext context, bool dark, bool orderable) {
+  Widget _button(BuildContext context, bool dark, CartController cartController) {
+    final orderable = cartController.isProductOrderable(product);
+
     return SizedBox(
       width: double.infinity,
       height: _height,
@@ -81,7 +80,7 @@ class ProductCardAddToCartButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           padding: EdgeInsets.zero,
           backgroundColor: dark ? TColors.darkSurface : TColors.white,
-          foregroundColor: TColors.primary,
+          foregroundColor: TColors.primaryInk(context),
           disabledForegroundColor: TColors.darkGrey,
           side: BorderSide(
             color: orderable
@@ -95,15 +94,15 @@ class ProductCardAddToCartButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(orderable ? Iconsax.shopping_bag : Iconsax.slash, size: 14),
+            const Icon(Iconsax.shopping_bag, size: 14),
             const SizedBox(width: TSizes.xs),
             Flexible(
               child: Text(
-                (orderable ? TTexts.addToBag : TTexts.outOfStock).tr,
+                cartController.cartButtonText(product),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelLarge!.apply(
-                      color: orderable ? TColors.primary : TColors.darkGrey,
+                      color: orderable ? TColors.primaryInk(context) : TColors.darkGrey,
                     ),
               ),
             ),

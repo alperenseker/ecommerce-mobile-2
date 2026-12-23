@@ -100,7 +100,7 @@ class _CompanyHeader extends StatelessWidget {
             color: dark ? TColors.darkAccent : TColors.accent,
             borderRadius: BorderRadius.circular(TSizes.borderRadiusSm),
           ),
-          child: const Icon(Iconsax.shop, size: 14, color: TColors.primary),
+          child: Icon(Iconsax.shop, size: 14, color: TColors.primaryInk(context)),
         ),
         const SizedBox(width: TSizes.sm),
         Expanded(

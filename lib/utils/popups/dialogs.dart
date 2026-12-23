@@ -33,6 +33,8 @@ class TDialogs {
   }) {
     final dark = THelperFunctions.isDarkMode(Get.context!);
     final Color accent = isDestructive ? TColors.error : TColors.primary;
+    // İkon koyu pencerede de okunsun; düğmenin zemini [accent] kalıyor.
+    final Color ink = isDestructive ? TColors.error : TColors.primaryInk(Get.context!);
 
     return Get.dialog(
       Dialog(
@@ -51,9 +53,9 @@ class TDialogs {
                 width: 50,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: accent.withValues(alpha: 0.12),
+                  color: ink.withValues(alpha: 0.12),
                 ),
-                child: Icon(icon, color: accent, size: 25),
+                child: Icon(icon, color: ink, size: 25),
               ),
               const SizedBox(height: TSizes.spaceBtwItems / 1.3),
 
@@ -92,7 +94,7 @@ class TDialogs {
                       ),
                       child: Text(
                         cancelText ?? TTexts.cancel.tr,
-                        style: TextStyle(color: dark ? TColors.white : TColors.dark, fontWeight: FontWeight.w600),
+                        style: TextStyle(color: dark ? TColors.white : TColors.textPrimary, fontWeight: FontWeight.w600),
                       ),
                     ),
                   ),

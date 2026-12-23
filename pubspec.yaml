@@ -1,4 +1,4 @@
-name: tstore_ecommerce_app
+name: sieger
 description: "A new Flutter project."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -75,15 +75,25 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/icon/app_icon.png"
+  # Android 8+ ikonun şeklini kendisi keser: beyaz zemin + ortada logo.
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
 
+# splash.yaml ile aynı değerler.
 flutter_native_splash:
   color: "#FFFFFF"
-  image: assets/icon/splash_icon.png
+  color_dark: "#1F232C"
+  image: assets/logos/sieger-kunststoff.png
+  image_dark: assets/logos/sieger-kunststoff-koyu.png
 
   android_12:
     color: "#FFFFFF"
-    icon_background_color: "#FFFFFF"
-    image: assets/icon/splash_icon.png
+    color_dark: "#1F232C"
+    image: assets/icon/splash_android12.png
+    image_dark: assets/icon/splash_android12_dark.png
+  # Yazılmazsa araç AndroidManifest'ten dikey ekran kilidini siler.
+  android_screen_orientation: portrait
+  web: false
   
 # The following section is specific to Flutter packages.
 flutter:

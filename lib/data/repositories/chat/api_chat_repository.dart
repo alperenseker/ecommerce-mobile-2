@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:tstore_ecommerce_app/data/abstract/api_base_repository.dart';
+import 'package:sieger/data/abstract/api_base_repository.dart';
 import 'package:get/get.dart';
 import 'package:signalr_netcore/signalr_client.dart';
 import '../../../features/chat/models/chat_model.dart';

@@ -65,7 +65,7 @@ class OrderStatusWidget extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       TTexts.partOfPurchase.trParams({'count': '${order.groupOrderCount}'}),
-                      style: theme.textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                      style: theme.textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                     ),
                   ),
               ],
@@ -80,7 +80,7 @@ class OrderStatusWidget extends StatelessWidget {
                   children: [
                     Text(
                       TTexts.orderStatus.tr,
-                      style: theme.textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+                      style: theme.textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
                     ),
                     TStatusBadge.order(status: order.statusKey),
                   ],
@@ -104,7 +104,7 @@ class OrderStatusWidget extends StatelessWidget {
               if (order.products.isEmpty)
                 Text(
                   TTexts.orderNoItems.tr,
-                  style: theme.textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+                  style: theme.textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
                 )
               else
                 ListView.separated(
@@ -131,7 +131,7 @@ class OrderStatusWidget extends StatelessWidget {
             flex: 2,
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             ),
           ),
           Expanded(
@@ -203,7 +203,7 @@ class _OrderItemTile extends StatelessWidget {
               Text(
                 '${TTexts.unitPrice.tr}: ${TFormatter.formatCurrency(item.unitPrice)}  ·  '
                 '${TTexts.quantity.tr}: ${item.quantity}',
-                style: theme.textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                style: theme.textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
               ),
 
               /// Değerlendirme yalnız TESLİM EDİLMİŞ siparişte açılır; zaten
@@ -287,11 +287,11 @@ class _ReviewAction extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Iconsax.edit_2, size: TSizes.iconXs, color: TColors.primary),
+                    Icon(Iconsax.edit_2, size: TSizes.iconXs, color: TColors.primaryInk(context)),
                     const SizedBox(width: 2),
                     Text(
                       TTexts.edit.tr,
-                      style: theme.textTheme.labelLarge?.copyWith(color: TColors.primary),
+                      style: theme.textTheme.labelLarge?.copyWith(color: TColors.primaryInk(context)),
                     ),
                   ],
                 ),

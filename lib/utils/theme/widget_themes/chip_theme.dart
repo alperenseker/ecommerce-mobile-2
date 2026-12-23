@@ -19,7 +19,14 @@ class TChipTheme {
     side: const BorderSide(color: TColors.borderPrimary),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TSizes.borderRadiusSm)),
     padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12),
-    labelStyle: const TextStyle(color: TColors.textPrimary, fontWeight: FontWeight.w600, fontFamily: 'Poppins'),
+    // Seçili çipin zemini indigo; yazısı da beyaza dönmeli.
+    labelStyle: TextStyle(
+      color: WidgetStateColor.resolveWith(
+        (states) => states.contains(WidgetState.selected) ? TColors.white : TColors.textPrimary,
+      ),
+      fontWeight: FontWeight.w600,
+      fontFamily: 'Poppins',
+    ),
   );
 
   static ChipThemeData darkChipTheme = ChipThemeData(

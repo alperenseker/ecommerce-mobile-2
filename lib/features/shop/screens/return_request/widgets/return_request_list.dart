@@ -96,7 +96,7 @@ class _RequestCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Iconsax.ship, size: TSizes.iconSm, color: TColors.primary),
+                Icon(Iconsax.ship, size: TSizes.iconSm, color: TColors.primaryInk(context)),
                 const SizedBox(width: TSizes.sm),
                 Expanded(
                   child: Text(
@@ -159,7 +159,7 @@ class _Meta extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                style: theme.textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
               ),
               Text(
                 value,

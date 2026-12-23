@@ -67,7 +67,7 @@ class _TProductDetailTabsState extends State<TProductDetailTabs> {
                     border: Border(
                       bottom: BorderSide(
                         color: selected
-                            ? TColors.primary
+                            ? TColors.primaryInk(context)
                             : (dark ? TColors.darkBorder : TColors.borderSecondary),
                         width: selected ? 2 : 1,
                       ),
@@ -76,7 +76,7 @@ class _TProductDetailTabsState extends State<TProductDetailTabs> {
                   child: Text(
                     labels[index],
                     style: Theme.of(context).textTheme.titleMedium!.apply(
-                          color: selected ? TColors.primary : TColors.darkGrey,
+                          color: selected ? TColors.primaryInk(context) : TColors.darkGrey,
                           fontWeightDelta: selected ? 1 : 0,
                         ),
                   ),

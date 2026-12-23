@@ -51,7 +51,7 @@ class TSingleAddress extends StatelessWidget {
             backgroundColor: isAddressSelected
                 ? (dark ? TColors.darkContainer : TColors.accent)
                 : (dark ? TColors.dark : TColors.white),
-            borderColor: isAddressSelected ? TColors.primary : TColors.borderSecondary,
+            borderColor: isAddressSelected ? TColors.primary : (dark ? TColors.darkBorder : TColors.borderSecondary),
             margin: const EdgeInsets.only(bottom: TSizes.spaceBtwItems),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,

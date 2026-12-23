@@ -11,6 +11,7 @@ import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/constants/text_strings.dart';
 import '../../../../../utils/formatters/formatter.dart';
+import '../../../../../utils/helpers/helper_functions.dart';
 import '../../../models/product_review_model.dart';
 import '../../product_reviews/widgets/rating_star.dart';
 
@@ -69,13 +70,15 @@ class ReviewCard extends StatelessWidget {
           ReadMoreText(
             reviewModel.reviewText,
             trimLines: 4,
-            colorClickableText: TColors.primary,
+            colorClickableText: TColors.primaryInk(context),
             trimMode: TrimMode.Line,
             trimCollapsedText: TTexts.showMore.tr,
             trimExpandedText: TTexts.showLess.tr,
-            style: Theme.of(context).textTheme.bodyMedium!.apply(color: TColors.darkerGrey),
-            moreStyle: const TextStyle(fontWeight: FontWeight.bold, color: TColors.primary),
-            lessStyle: const TextStyle(fontWeight: FontWeight.bold, color: TColors.primary),
+            style: Theme.of(context).textTheme.bodyMedium!.apply(
+              color: THelperFunctions.isDarkMode(context) ? TColors.grey : TColors.darkerGrey,
+            ),
+            moreStyle: TextStyle(fontWeight: FontWeight.bold, color: TColors.primaryInk(context)),
+            lessStyle: TextStyle(fontWeight: FontWeight.bold, color: TColors.primaryInk(context)),
           ),
       ],
     );

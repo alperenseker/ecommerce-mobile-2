@@ -21,8 +21,10 @@ import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/constants/text_strings.dart';
 import '../../../../utils/helpers/helper_functions.dart';
+import '../../controllers/bulk_sale_controller.dart';
 import '../../controllers/categories_controller.dart';
 import '../../controllers/store_controller.dart';
+import 'widgets/bulk_sale_section.dart';
 import 'widgets/store_filter_bar.dart';
 
 class StoreScreen extends StatelessWidget {
@@ -32,6 +34,7 @@ class StoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final storeController = Get.put(StoreController());
     final categoryController = Get.put(CategoryController());
+    final bulkSaleController = Get.put(BulkSaleController());
 
     return PopScope(
       canPop: false,
@@ -97,7 +100,15 @@ class StoreScreen extends StatelessWidget {
                   );
                 }
 
-                if (all.isEmpty) {
+                // FAZ 49 — toplu satış grupları ürünlerin üstünde. Adı aranan
+                // grup, sonuçta ürün olmasa da görünür.
+                final groups = bulkSaleController.matching(
+                  filtered: storeController.isFiltered,
+                  query: storeController.searchQuery.value,
+                  products: all,
+                );
+
+                if (all.isEmpty && groups.isEmpty) {
                   return Center(
                     child: Text(TTexts.noDataFound.tr, style: Theme.of(context).textTheme.bodyMedium),
                   );
@@ -112,14 +123,21 @@ class StoreScreen extends StatelessWidget {
                 return CustomScrollView(
                   controller: storeController.scrollController,
                   slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(TSizes.defaultSpace, TSizes.defaultSpace,
-                          TSizes.defaultSpace, TSizes.spaceBtwItems),
-                      sliver: SliverToBoxAdapter(
-                        child: Text('${all.length} ${TTexts.products.tr}',
-                            style: Theme.of(context).textTheme.labelMedium),
+                    if (groups.isNotEmpty)
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(
+                            TSizes.defaultSpace, TSizes.defaultSpace, TSizes.defaultSpace, 0),
+                        sliver: SliverToBoxAdapter(child: TBulkSaleSection(groups: groups)),
                       ),
-                    ),
+                    if (all.isNotEmpty)
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(TSizes.defaultSpace, TSizes.defaultSpace,
+                            TSizes.defaultSpace, TSizes.spaceBtwItems),
+                        sliver: SliverToBoxAdapter(
+                          child: Text('${all.length} ${TTexts.products.tr}',
+                              style: Theme.of(context).textTheme.labelMedium),
+                        ),
+                      ),
                     SliverPadding(
                       padding: const EdgeInsets.symmetric(horizontal: TSizes.defaultSpace),
                       sliver: SliverGrid(
@@ -222,9 +240,9 @@ class _SearchBar extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: height),
               contentPadding: const EdgeInsets.symmetric(vertical: TSizes.sm + TSizes.xs),
 
-              prefixIcon: const Padding(
-                padding: EdgeInsets.only(left: TSizes.md, right: TSizes.sm + TSizes.xs),
-                child: Icon(Iconsax.search_normal, size: 20, color: TColors.primary),
+              prefixIcon: Padding(
+                padding: const EdgeInsets.only(left: TSizes.md, right: TSizes.sm + TSizes.xs),
+                child: Icon(Iconsax.search_normal, size: 20, color: TColors.primaryInk(context)),
               ),
               prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
 
@@ -344,7 +362,7 @@ class _Tab extends StatelessWidget {
         child: Text(
           label,
           style: Theme.of(context).textTheme.labelLarge!.apply(
-            color: selected ? TColors.primary : (dark ? TColors.light : TColors.darkerGrey),
+            color: selected ? TColors.primaryInk(context) : (dark ? TColors.light : TColors.darkerGrey),
             fontWeightDelta: selected ? 1 : 0,
           ),
         ),

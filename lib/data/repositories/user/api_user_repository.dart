@@ -1,4 +1,4 @@
-import 'package:tstore_ecommerce_app/data/abstract/api_base_repository.dart';
+import 'package:sieger/data/abstract/api_base_repository.dart';
 import 'package:get/get.dart';
 import '../../../features/personalization/models/user_model.dart';
 import '../../../features/shop/models/order_model.dart';

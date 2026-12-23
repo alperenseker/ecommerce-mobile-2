@@ -87,7 +87,7 @@ class TCreditLimitSection extends StatelessWidget {
           /// -- Kalan kredi (baş satır)
           Text(
             TTexts.availableCredit.tr,
-            style: theme.textTheme.bodyMedium?.copyWith(color: TColors.textSecondary),
+            style: theme.textTheme.bodyMedium?.copyWith(color: TColors.secondaryInk(context)),
           ),
           const SizedBox(height: TSizes.xs),
           Text(
@@ -134,7 +134,7 @@ class _Stat extends StatelessWidget {
     return Column(
       crossAxisAlignment: alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
       children: [
-        Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary)),
+        Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context))),
         const SizedBox(height: 2),
         Text(value, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
       ],

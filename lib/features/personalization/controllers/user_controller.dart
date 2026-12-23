@@ -92,6 +92,14 @@ class UserController extends GetxController {
         return;
       }
 
+      // Misafirin çekilecek kaydı yok. Referans burada boş kimlikle `users/`
+      // ucunu çağırıp 401 alıyor, her açılışta "Bilgileriniz alınamadı"
+      // uyarısı çıkıyordu.
+      if (authRepo.getUserID.isEmpty) {
+        if (user.value.id.isNotEmpty) user.value = UserModel.empty();
+        return;
+      }
+
       // Firebase kullanıcısı için orijinal kod
       if (fetchLatestRecord) {
         profileLoading.value = true;

@@ -15,7 +15,13 @@ import '../../data/repositories/authentication/authentication_repository.dart';
 class THttpClient {
   THttpClient._();
 
-  static const String baseUrl = 'https://ecom.aycom.kz:5006/api/';
+  /// API-2: ecommerce2'nin kendi API'si — site (web-2) ve panel (admin-2) ile
+  /// aynı adres, aynı veritabanı.
+  ///
+  /// 🔴 2026-12-22'ye kadar mobil, fores'in API'sine (`:5006/api/`) bağlıydı ve
+  /// panelde yapılan değişiklikler uygulamada görünmüyordu. O adrese geri
+  /// dönülmemeli: başka veritabanı, başka hesaplar.
+  static const String baseUrl = 'https://ecom.aycom.kz:5006/ecommerce2/api/';
 
   /// The shared client. Built lazily on first access.
   static final Dio dio = _build();

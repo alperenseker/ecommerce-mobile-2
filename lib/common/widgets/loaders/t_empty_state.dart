@@ -82,7 +82,7 @@ class TEmptyState extends StatelessWidget {
               Text(
                 message!,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(color: TColors.textSecondary),
+                style: theme.textTheme.bodyMedium?.copyWith(color: TColors.secondaryInk(context)),
               ),
             ],
             if (actionText != null && onAction != null) ...[

@@ -1,7 +1,7 @@
 /// Ürün detay ekranı.
 ///
 /// Düzen (TASARIM.md §6 + web `pages/product.js`):
-///   galeri → künye (ad · kod · stok · puan · fiyat kutusu) → varyant seçici
+///   galeri → künye (ad · kod · puan · fiyat kutusu) → varyant seçici
 ///   → sekmeler (açıklama · özellikler · yorumlar) → benzer ürünler,
 ///   altta sabit "miktar + sepete ekle" çubuğu.
 ///

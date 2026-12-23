@@ -23,7 +23,6 @@ import '../../../../common/widgets/appbar/appbar.dart';
 import '../../../../common/widgets/appbar/appbar_actions.dart';
 import '../../../../common/widgets/images/t_rounded_image.dart';
 import '../../../../common/widgets/loaders/t_empty_state.dart';
-import '../../../../common/widgets/products/product_cards/widgets/product_stock_badge.dart';
 import '../../../../common/widgets/shimmers/shimmer.dart';
 import '../../../../data/repositories/authentication/authentication_repository.dart';
 import '../../../../routes/routes.dart';
@@ -137,7 +136,7 @@ class _Header extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Iconsax.heart5, color: TColors.primary, size: TSizes.iconMd),
+          Icon(Iconsax.heart5, color: TColors.primaryInk(context), size: TSizes.iconMd),
           const SizedBox(width: TSizes.sm + 2),
           Expanded(
             child: Column(
@@ -185,7 +184,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Tek beğenilen ürün: görsel · ad + fiyat + stok · sepete ekle / listeden çıkar.
+/// Tek beğenilen ürün: görsel · ad + fiyat · sepete ekle / listeden çıkar.
 class _FavouriteRow extends StatelessWidget {
   const _FavouriteRow({required this.product});
 
@@ -198,7 +197,6 @@ class _FavouriteRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = THelperFunctions.isDarkMode(context);
     final theme = Theme.of(context).textTheme;
-    final orderable = TProductStock.resolve(product).canOrder;
 
     return Material(
       color: dark ? TColors.darkSurface : TColors.white,
@@ -233,7 +231,7 @@ class _FavouriteRow extends StatelessWidget {
               ),
               const SizedBox(width: TSizes.sm + 2),
 
-              /// -- Ad · fiyat · stok
+              /// -- Ad · fiyat
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,23 +250,15 @@ class _FavouriteRow extends StatelessWidget {
                       style: theme.bodyLarge,
                     ),
                     const SizedBox(height: TSizes.xs),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            product.isPriceHidden
-                                ? TTexts.priceOnRequest.tr
-                                : '₸${ProductController.instance.getProductPrice(product)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: product.isPriceHidden
-                                ? theme.bodySmall
-                                : theme.titleMedium!.copyWith(fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                        const SizedBox(width: TSizes.sm),
-                        ProductStockBadge(product: product, compact: true),
-                      ],
+                    Text(
+                      product.isPriceHidden
+                          ? TTexts.priceOnRequest.tr
+                          : '₸${ProductController.instance.getProductPrice(product)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: product.isPriceHidden
+                          ? theme.bodySmall
+                          : theme.titleMedium!.copyWith(fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),
@@ -287,20 +277,19 @@ class _FavouriteRow extends StatelessWidget {
                         .toggleFavoriteProduct(product.id, product),
                   ),
                   const SizedBox(height: TSizes.xs + 2),
-                  _ActionButton(
-                    icon: Iconsax.shopping_bag,
-                    color: orderable ? TColors.primary : TColors.darkGrey,
-                    background: orderable
-                        ? (dark ? TColors.darkAccent : TColors.accent)
-                        : (dark ? TColors.darkSurface : TColors.softGrey),
-                    tooltip: (orderable ? TTexts.addToBag : TTexts.outOfStock).tr,
-                    onTap: orderable
-                        ? () {
-                            final cart = CartController.instance;
-                            cart.addOneToCart(cart.convertToCartItem(product, 1));
-                          }
-                        : null,
-                  ),
+                  Obx(() {
+                    final cart = CartController.instance;
+                    final orderable = cart.isProductOrderable(product);
+                    return _ActionButton(
+                      icon: Iconsax.shopping_bag,
+                      color: orderable ? TColors.primaryInk(context) : TColors.darkGrey,
+                      background: orderable
+                          ? (dark ? TColors.darkAccent : TColors.accent)
+                          : (dark ? TColors.darkSurface : TColors.softGrey),
+                      tooltip: cart.cartButtonText(product),
+                      onTap: orderable ? () => cart.addOneToCart(cart.convertToCartItem(product, 1)) : null,
+                    );
+                  }),
                 ],
               ),
             ],

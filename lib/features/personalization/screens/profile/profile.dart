@@ -243,7 +243,7 @@ class _AvatarCard extends StatelessWidget {
                 padding: 0,
                 isNetworkImage: image.isNotEmpty,
                 placeholderIcon: Iconsax.user,
-                placeholderIconColor: TColors.primary,
+                placeholderIconColor: TColors.primaryInk(context),
                 backgroundColor: dark ? TColors.darkSurface : TColors.white,
               ),
             ),
@@ -285,7 +285,7 @@ class _LockedNote extends StatelessWidget {
           Expanded(
             child: Text(
               TTexts.companyDataFrom1C.tr,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: TColors.secondaryInk(context)),
             ),
           ),
         ],

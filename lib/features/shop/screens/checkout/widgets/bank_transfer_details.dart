@@ -168,7 +168,7 @@ class _TBankTransferDetailsState extends State<TBankTransferDetails> {
           const SizedBox(height: TSizes.spaceBtwItems / 2),
           Text(
             TTexts.bankPerCompanyNote.trParams({'count': '${companies.length}'}),
-            style: Theme.of(context).textTheme.bodySmall?.apply(color: TColors.primary),
+            style: Theme.of(context).textTheme.bodySmall?.apply(color: TColors.primaryInk(context)),
           ),
         ],
         const SizedBox(height: TSizes.spaceBtwItems),
@@ -201,7 +201,7 @@ class _TBankTransferDetailsState extends State<TBankTransferDetails> {
               if (block.amount != null)
                 Text(
                   TFormatter.formatCurrency(block.amount!),
-                  style: Theme.of(context).textTheme.titleSmall!.apply(color: TColors.primary),
+                  style: Theme.of(context).textTheme.titleSmall!.apply(color: TColors.primaryInk(context)),
                 ),
             ],
           ),

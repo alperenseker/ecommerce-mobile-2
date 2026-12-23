@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../common/widgets/custom_shapes/containers/rounded_container.dart';
+import '../../../../../common/widgets/images/app_logo.dart';
 import '../../../../../routes/routes.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
@@ -34,10 +35,8 @@ class TLoginHeader extends StatelessWidget {
         ),
 
         const SizedBox(height: TSizes.spaceBtwItems),
-        const Image(
-          height: 60,
-          image: AssetImage('assets/logos/logo2.png'),
-        ),
+        const TAppLogo(height: 64),
+        const SizedBox(height: TSizes.spaceBtwItems),
         Text(TTexts.loginTitle.tr, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: TSizes.sm),
         Text(TTexts.loginSubTitle.tr, style: Theme.of(context).textTheme.bodyMedium),

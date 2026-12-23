@@ -62,7 +62,7 @@ class TOrderAccountPanel extends StatelessWidget {
                   context,
                   TTexts.remainingAfterOrder.tr,
                   TFormatter.formatCurrency(remaining),
-                  valueColor: exceeded ? TColors.error : TColors.primary,
+                  valueColor: exceeded ? TColors.error : TColors.primaryInk(context),
                   bold: true,
                 ),
               ],

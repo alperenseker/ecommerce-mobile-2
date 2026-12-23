@@ -106,7 +106,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     ? TTexts.typing.tr
                     : TTexts.supportOnline.tr,
                 style: Theme.of(context).textTheme.labelLarge!.apply(
-                      color: TColors.textSecondary,
+                      color: TColors.secondaryInk(context),
                     ),
               ),
             ],

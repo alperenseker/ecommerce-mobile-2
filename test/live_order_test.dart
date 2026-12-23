@@ -12,12 +12,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/data/repositories/authentication/api_auth.dart';
-import 'package:tstore_ecommerce_app/data/repositories/authentication/authentication_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/order/api_order_repository.dart';
-import 'package:tstore_ecommerce_app/features/shop/models/order_group_model.dart';
+import 'package:sieger/data/repositories/authentication/api_auth.dart';
+import 'package:sieger/data/repositories/authentication/authentication_repository.dart';
+import 'package:sieger/data/repositories/order/api_order_repository.dart';
+import 'package:sieger/features/shop/models/order_group_model.dart';
 import 'package:t_utils/utils/constants/enums.dart';
-import 'package:tstore_ecommerce_app/utils/http/dio_client.dart';
+import 'package:sieger/utils/http/dio_client.dart';
 
 // ignore_for_file: avoid_print
 

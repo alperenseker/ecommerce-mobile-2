@@ -28,6 +28,7 @@ import '../../../../utils/local_storage/storage_utility.dart';
 import '../../../../utils/popups/dialogs.dart';
 import '../../../../utils/popups/loaders.dart';
 import '../../../personalization/controllers/user_settings_controller.dart';
+import '../../models/bulk_sale_model.dart';
 import '../../models/cart_item_model.dart';
 import '../../models/product_model.dart';
 import 'product_controller.dart';
@@ -51,19 +52,21 @@ class CartController extends GetxController {
   /// Uygulama ön plana döndüğünde sepeti tazelemek için kullanılır (aşağıya bkz).
   AppLifecycleListener? _lifecycleListener;
 
-  CartController() {
-    if (!authRepo.isGuestUser) {
-      loadCartItems();
-    }
-  }
-
   @override
   void onInit() {
     super.onInit();
+    // 🔴 Kurucuda DEĞİL: [instance] her erişimde bir nesne daha kurar, GetX
+    // kayıtlı olanı döndürüp onu atar. Yükleme kurucudayken atılan nesneler de
+    // sepeti okuyor, `Obx` içindeki erişimlerde (alt çubuktaki sayaç) bu
+    // bitmeyen bir istek döngüsü oluyordu.
+    if (!authRepo.isGuestUser) loadCartItems();
+
     // Sepet sunucuda tutulur ve web ile paylaşılır. Kullanıcı uygulamayı arka
     // plana atıp webden sipariş verebilir (bu, sunucudaki sepeti tüketir), o
     // yüzden uygulama her ön plana döndüğünde sepeti yeniden okuyoruz.
-    _lifecycleListener = AppLifecycleListener(onResume: refreshFromBackend);
+    // [instance] üzerinden: sayfalar değişince (giriş, siparişten dönüş) GetX
+    // eski nesne yerine yenisini kapatıyor; dinleyici ekrandakini tazelemeli.
+    _lifecycleListener = AppLifecycleListener(onResume: () => instance.refreshFromBackend());
   }
 
   @override
@@ -77,9 +80,32 @@ class CartController extends GetxController {
   bool get canOrderWithoutStock =>
       Get.isRegistered<UserSettingsController>() && UserSettingsController.instance.canOrderWithoutStock;
 
-  /// Ürün sepete eklenebilir mi: ya stokta vardır ya da kullanıcı stoksuz
-  /// sipariş verebilir.
-  bool isProductOrderable(ProductModel product) => product.isInStock || canOrderWithoutStock;
+  /// FAZ 48 — [erpSource] şirketinin ürününü stoğu yetmese de sipariş edebilir
+  /// mi: ya yönetici bu müşteriye o şirkette yetki vermiştir ya da paneldeki
+  /// "herkes stoksuz sipariş verebilir" anahtarı açıktır.
+  bool canOrderWithoutStockFor(String erpSource) =>
+      Get.isRegistered<UserSettingsController>() && UserSettingsController.instance.canOrderWithoutStockFor(erpSource);
+
+  /// Fiyatı olmayan ürün, o şirkette KENDİ stoksuz sipariş yetkisi olmayan
+  /// kullanıcıya satılmaz — sunucunun sepet kuralıyla aynı; herkese açan genel
+  /// anahtar buna yetmez. Misafirde fiyat bilerek gizlenir (`priceHidden`);
+  /// orada düğme açık kalır ve dokununca giriş istenir.
+  bool isPriceBlocked(ProductModel product) =>
+      !product.priceHidden &&
+      !product.hasPrice &&
+      !(Get.isRegistered<UserSettingsController>() &&
+          UserSettingsController.instance.hasOwnStockPermissionFor(product.erpSource));
+
+  /// Ürün sepete eklenebilir mi: stokta vardır (ya da stoksuz sipariş
+  /// verilebilir) ve fiyatı vardır. Bütün "sepete ekle" düğmeleri buna bakar.
+  bool isProductOrderable(ProductModel product) =>
+      (canOrderWithoutStockFor(product.erpSource) || (product.isInStock && !(product.isOutOfStock ?? false))) &&
+      !isPriceBlocked(product);
+
+  /// Düğmenin yazısı. Eklenemeyen üründe stok yazılmaz: düğme aynı yazıyla
+  /// soluk ve kapalı durur.
+  String cartButtonText(ProductModel product) =>
+      (isPriceBlocked(product) ? TTexts.priceOnRequest : TTexts.addToBag).tr;
 
   CartItemModel convertToCartItem(ProductModel product, int quantity) {
     if (product.productType == ProductType.simple) {
@@ -123,8 +149,12 @@ class CartController extends GetxController {
       TLoaders.customToast(message: TTexts.selectVariations.tr);
       return;
     }
-    // Stoksuz sipariş yetkisi olan bayide stok kontrolü atlanır.
-    if (!canOrderWithoutStock) {
+    if (isPriceBlocked(product)) {
+      TLoaders.warningSnackBar(message: TTexts.noPriceContactUs.tr, title: TTexts.ohSnap.tr);
+      return;
+    }
+    // Ürünün şirketinde stoksuz sipariş verilebiliyorsa stok kontrolü atlanır.
+    if (!canOrderWithoutStockFor(product.erpSource)) {
       if (product.productType.name == ProductType.variable.name) {
         if (variationController.selectedVariation.value.stock < 1) {
           TLoaders.warningSnackBar(message: TTexts.selectVariationsOutOfStock.tr, title: TTexts.ohSnap.tr);
@@ -213,6 +243,27 @@ class CartController extends GetxController {
       } else {
         _rollback(productId: item.productId, variationId: item.variationId, previousQuantity: previousQuantity);
       }
+    }
+  }
+
+  // ─── FAZ 49: toplu satış ──────────────────────────────────────────────────
+  // Adetler sepettekinin ÜSTÜNE eklenir. Yerel sepet iyimser güncellenmez,
+  // sunucudan yeniden okunur: grupta sepette hiç olmayan ürünler var. Reddi
+  // ([CartRequestException]) çağıran yazar.
+
+  /// Gruptan tek ürün.
+  Future<void> addFromBulkSale(ProductModel product, int quantity) => _writeThenSync(
+      () => _cartRepo.addFromBulkSale(userId: authRepo.getUserID, productId: product.id, quantity: quantity));
+
+  /// Grubun seçilen ürünleri birden ([quantities]: ürün kimliği → adet).
+  Future<BulkSaleAddResult> addBulkSale(String groupId, Map<String, int> quantities) =>
+      _writeThenSync(() => _cartRepo.addBulk(userId: authRepo.getUserID, groupId: groupId, quantities: quantities));
+
+  Future<T> _writeThenSync<T>(Future<T> Function() write) async {
+    try {
+      return await write();
+    } finally {
+      await _syncFromBackend();
     }
   }
 

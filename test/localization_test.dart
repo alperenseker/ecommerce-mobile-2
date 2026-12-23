@@ -16,18 +16,18 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/brazilian.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/english.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/french.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/german.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/kazakh.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/portuguese.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/russian.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/spanish.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/turkish.dart';
-import 'package:tstore_ecommerce_app/localization/Languages/vietnamese.dart';
-import 'package:tstore_ecommerce_app/localization/languages.dart';
-import 'package:tstore_ecommerce_app/localization/database_translation_model.dart';
+import 'package:sieger/localization/Languages/brazilian.dart';
+import 'package:sieger/localization/Languages/english.dart';
+import 'package:sieger/localization/Languages/french.dart';
+import 'package:sieger/localization/Languages/german.dart';
+import 'package:sieger/localization/Languages/kazakh.dart';
+import 'package:sieger/localization/Languages/portuguese.dart';
+import 'package:sieger/localization/Languages/russian.dart';
+import 'package:sieger/localization/Languages/spanish.dart';
+import 'package:sieger/localization/Languages/turkish.dart';
+import 'package:sieger/localization/Languages/vietnamese.dart';
+import 'package:sieger/localization/languages.dart';
+import 'package:sieger/localization/database_translation_model.dart';
 
 /// Sözlükler: ekranda göründükleri sırayla (Kazakça · Rusça · Türkçe ·
 /// İngilizce · sonra diğerleri).

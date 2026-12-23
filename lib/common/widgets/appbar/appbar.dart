@@ -39,6 +39,7 @@ class TAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actionOnPressed,
     this.titleSpacing,
     this.leadingColor,
+    this.backgroundColor,
   });
 
   final Widget? title;
@@ -57,14 +58,17 @@ class TAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// theme-based light/dark color when null.
   final Color? leadingColor;
 
+  /// Çubuğun zemini; boşsa temanın sayfa zemini.
+  final Color? backgroundColor;
+
   @override
   Widget build(BuildContext context) {
     final dark = THelperFunctions.isDarkMode(context);
-    final leadingIconColor = leadingColor ?? (dark ? TColors.light : TColors.dark);
+    final leadingIconColor = leadingColor ?? (dark ? TColors.light : TColors.textPrimary);
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: dark ? TColors.dark : TColors.white,
+        color: backgroundColor ?? (dark ? TColors.dark : TColors.white),
         border: Border(bottom: BorderSide(color: dark ? TColors.darkBorder : TColors.borderSecondary)),
       ),
       child: Padding(
@@ -112,7 +116,7 @@ class TAppBar extends StatelessWidget implements PreferredSizeWidget {
                               final count = CartController.instance.cartItems.length;
                               final icon = IconButton(
                                 onPressed: actionOnPressed,
-                                icon: Icon(actionIcon, color: dark ? TColors.light : TColors.dark),
+                                icon: Icon(actionIcon, color: dark ? TColors.light : TColors.textPrimary),
                               );
                               if (count == 0) return icon;
                               return badges.Badge(
@@ -125,7 +129,7 @@ class TAppBar extends StatelessWidget implements PreferredSizeWidget {
                             })
                             : IconButton(
                               onPressed: actionOnPressed,
-                              icon: Icon(actionIcon, color: dark ? TColors.light : TColors.dark),
+                              icon: Icon(actionIcon, color: dark ? TColors.light : TColors.textPrimary),
                             ),
                       ]
                   : null,

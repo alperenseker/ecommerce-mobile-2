@@ -77,7 +77,7 @@ class _Tab extends StatelessWidget {
           label,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                color: selected ? TColors.primary : TColors.textSecondary,
+                color: selected ? TColors.primaryInk(context) : TColors.secondaryInk(context),
               ),
         ),
       ),

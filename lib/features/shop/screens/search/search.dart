@@ -14,6 +14,7 @@ import '../../../../common/widgets/products/product_cards/product_card_vertical.
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/constants/text_strings.dart';
+import '../../../../utils/helpers/helper_functions.dart';
 import '../../controllers/search_controller.dart';
 import '../../../../common/widgets/loaders/delayed_loader.dart';
 
@@ -151,7 +152,10 @@ class _SearchHint extends StatelessWidget {
           Container(
             width: 72,
             height: 72,
-            decoration: const BoxDecoration(color: TColors.lightContainer, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: THelperFunctions.isDarkMode(context) ? TColors.darkContainer : TColors.lightContainer,
+              shape: BoxShape.circle,
+            ),
             child: const Icon(Iconsax.search_normal, size: 32, color: TColors.darkGrey),
           ),
           const SizedBox(height: TSizes.spaceBtwItems),

@@ -23,7 +23,6 @@ import 'package:iconsax/iconsax.dart';
 import '../../../../common/widgets/appbar/appbar.dart';
 import '../../../../common/widgets/appbar/appbar_actions.dart';
 import '../../../../common/widgets/loaders/t_empty_state.dart';
-import '../../../../common/widgets/products/product_cards/widgets/product_stock_badge.dart';
 import '../../../../data/repositories/authentication/authentication_repository.dart';
 import '../../../../routes/routes.dart';
 import '../../../../utils/constants/colors.dart';
@@ -124,7 +123,7 @@ class CompareScreen extends StatelessWidget {
     );
   }
 
-  /// Ürün başlıkları: görsel · ad · fiyat · stok · eylemler.
+  /// Ürün başlıkları: görsel · ad · fiyat · eylemler.
   ///
   /// Eskiden bunlar da tablonun birer satırıydı; artık tek bir kartta
   /// toplanıyorlar — karşılaştırılan ürünler önce **kim oldukları** ile
@@ -206,8 +205,6 @@ class CompareScreen extends StatelessWidget {
                           ),
                         ),
                       const SizedBox(height: TSizes.sm),
-                      _stockCell(context, items[i], products[i]),
-                      const SizedBox(height: TSizes.sm),
                       _actions(context, controller, items[i], products[i]),
                     ],
                   ),
@@ -222,7 +219,7 @@ class CompareScreen extends StatelessWidget {
 
   /// Sepete ekle + karşılaştırmadan kaldır.
   ///
-  /// Stok kuralı [TProductStock] üzerinden okunur; ürün kaydı henüz
+  /// Kural [CartController.isProductOrderable]'da; ürün kaydı henüz
   /// gelmemişse "sepete ekle" kapalıdır (neyi ekleyeceğini bilmiyoruz).
   Widget _actions(
     BuildContext context,
@@ -230,7 +227,8 @@ class CompareScreen extends StatelessWidget {
     CompareItemModel item,
     ProductModel? product,
   ) {
-    final orderable = product != null && TProductStock.resolve(product).canOrder;
+    final cart = CartController.instance;
+    final orderable = product != null && cart.isProductOrderable(product);
 
     return Column(
       children: [
@@ -239,22 +237,18 @@ class CompareScreen extends StatelessWidget {
           height: 32,
           child: OutlinedButton(
             onPressed:
-                orderable
-                    ? () {
-                      final cart = CartController.instance;
-                      cart.addOneToCart(cart.convertToCartItem(product, 1));
-                    }
-                    : null,
+                orderable ? () => cart.addOneToCart(cart.convertToCartItem(product, 1)) : null,
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.zero,
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             child: Text(
-              (orderable ? TTexts.addToBag : TTexts.outOfStock).tr,
+              product == null ? TTexts.addToBag.tr : cart.cartButtonText(product),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelLarge,
+              // Eklenemeyen üründe düğme aynı yazıyla soluk durur (FAZ 48).
+              style: Theme.of(context).textTheme.labelLarge!.apply(color: orderable ? null : TColors.darkGrey),
             ),
           ),
         ),
@@ -270,17 +264,6 @@ class CompareScreen extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _stockCell(BuildContext context, CompareItemModel item, ProductModel? product) {
-    if (product != null) return ProductStockBadge(product: product, compact: true);
-    final inStock = item.stockAmount > 0;
-    return _pill(
-      context,
-      text: (inStock ? TTexts.inStock : TTexts.outOfStock).tr,
-      color: inStock ? TColors.success : TColors.darkGrey,
-      background: inStock ? TColors.successSoft : TColors.softGrey,
     );
   }
 
@@ -384,28 +367,6 @@ class CompareScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  /// Küçük hap rozet (ürün kaydı gelmemiş kalemler için).
-  Widget _pill(
-    BuildContext context, {
-    required String text,
-    required Color color,
-    required Color background,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: TSizes.sm, vertical: 4),
-      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(100)),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(
-          context,
-        ).textTheme.labelMedium?.copyWith(color: color, fontWeight: FontWeight.w600),
       ),
     );
   }

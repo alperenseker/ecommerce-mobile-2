@@ -104,7 +104,6 @@ class TOrderFlowBar extends StatelessWidget {
         final step = kOrderFlow[i];
         final done = i < currentIndex;
         final current = i == currentIndex;
-        final color = done || current ? TColors.primary : TColors.borderPrimary;
 
         return Expanded(
           child: Column(
@@ -150,7 +149,7 @@ class TOrderFlowBar extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: done || current ? color : TColors.textSecondary,
+                      color: done || current ? TColors.primaryInk(context) : TColors.secondaryInk(context),
                       fontWeight: current ? FontWeight.w700 : FontWeight.w500,
                     ),
               ),
@@ -217,7 +216,7 @@ class OrderStatusTile extends StatelessWidget {
               Text(title, style: Theme.of(context).textTheme.titleMedium),
               Text(
                 status,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
               ),
             ],
           ),
@@ -246,7 +245,7 @@ class _InfoRow extends StatelessWidget {
             flex: 2,
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             ),
           ),
           Expanded(

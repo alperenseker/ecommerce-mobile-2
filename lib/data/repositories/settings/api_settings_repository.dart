@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:tstore_ecommerce_app/data/abstract/api_base_repository.dart';
+import 'package:sieger/data/abstract/api_base_repository.dart';
 import 'package:get/get.dart';
 import '../../../features/personalization/models/public_settings_model.dart';
 import '../../../features/personalization/models/setting_model.dart';

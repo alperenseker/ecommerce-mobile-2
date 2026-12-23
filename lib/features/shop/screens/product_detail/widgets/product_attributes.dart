@@ -33,7 +33,7 @@ class TProductAttributes extends StatelessWidget {
     return Obx(
       () => Column(
         children: [
-          /// -- Seçili varyasyonun fiyatı, stoğu ve açıklaması
+          /// -- Seçili varyasyonun fiyatı ve açıklaması
           if (controller.selectedVariation.value.id.isNotEmpty)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,17 +67,6 @@ class TProductAttributes extends StatelessWidget {
                               price: controller.selectedVariation.value.salePrice > 0
                                   ? controller.selectedVariation.value.salePrice.toString()
                                   : controller.selectedVariation.value.price.toString(),
-                            ),
-                          ],
-                        ),
-
-                        /// Stok
-                        Row(
-                          children: [
-                            TProductTitleText(title: TTexts.stock.tr, smallSize: true),
-                            Text(
-                              controller.selectedVariation.value.stock.toString(),
-                              style: Theme.of(context).textTheme.titleMedium,
                             ),
                           ],
                         ),

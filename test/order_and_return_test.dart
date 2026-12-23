@@ -7,14 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:t_utils/utils/constants/enums.dart';
 
-import 'package:tstore_ecommerce_app/features/shop/models/order_group_model.dart';
-import 'package:tstore_ecommerce_app/features/shop/models/order_model.dart';
-import 'package:tstore_ecommerce_app/features/shop/screens/order/order_detail/widgets/delivery_status.dart';
-import 'package:tstore_ecommerce_app/features/shop/screens/order/order_detail/widgets/payment_details.dart';
-import 'package:tstore_ecommerce_app/features/shop/screens/order/widgets/order_badges.dart';
-import 'package:tstore_ecommerce_app/features/shop/screens/order/widgets/order_payment_gate.dart';
-import 'package:tstore_ecommerce_app/features/shop/screens/return_request/widgets/return_status_badge.dart';
-import 'package:tstore_ecommerce_app/utils/constants/enums.dart' as app_enums;
+import 'package:sieger/features/shop/models/order_group_model.dart';
+import 'package:sieger/features/shop/models/order_model.dart';
+import 'package:sieger/features/shop/screens/order/order_detail/widgets/delivery_status.dart';
+import 'package:sieger/features/shop/screens/order/order_detail/widgets/payment_details.dart';
+import 'package:sieger/features/shop/screens/order/widgets/order_badges.dart';
+import 'package:sieger/features/shop/screens/order/widgets/order_payment_gate.dart';
+import 'package:sieger/features/shop/screens/return_request/widgets/return_status_badge.dart';
+import 'package:sieger/utils/constants/enums.dart' as app_enums;
 
 Map<String, dynamic> orderJson({
   required String id,

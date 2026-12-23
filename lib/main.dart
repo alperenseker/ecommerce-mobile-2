@@ -7,6 +7,7 @@ import 'package:get_storage/get_storage.dart';
 import 'app.dart';
 import 'data/repositories/authentication/authentication_repository.dart';
 import 'features/personalization/controllers/language_controller.dart';
+import 'features/personalization/controllers/theme_controller.dart';
 
 /// Uygulamanın giriş noktası.
 ///
@@ -44,6 +45,9 @@ Future<void> main() async {
   /// `locale`'ini bu denetleyiciden okuyor ve `GeneralBindings` o noktada
   /// henüz çalışmamış oluyor. `permanent`, çünkü dil uygulama boyunca yaşar.
   Get.put(LanguageController(), permanent: true);
+
+  /// -- Görünüm (sistem · açık · koyu) denetleyicisi; dil gibi kalıcı.
+  Get.put(ThemeController(), permanent: true);
 
   Get.testMode = false;
 

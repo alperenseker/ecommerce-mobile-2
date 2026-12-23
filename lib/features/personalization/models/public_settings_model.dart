@@ -1,8 +1,8 @@
-/// FAZ 34 — `GET /api/settings/public` (anonim) yanıtı: üç genel anahtar.
+/// FAZ 34 — `GET /api/settings/public` (anonim) yanıtı: genel anahtarlar.
 ///
 /// Uç **bilerek dar**: kayıt ekranı anonimdir ve `GET /api/settings`
 /// kimlik doğrulaması istiyor (Faz 29). Burada yalnız istemcinin ekran
-/// çizmek için ihtiyaç duyduğu üç alan var; `taxRate`, `appLogo` gibi
+/// çizmek için ihtiyaç duyduğu alanlar var; `taxRate`, `appLogo` gibi
 /// alanlar bu uçtan gelmiyor.
 ///
 /// 🔴 **Varsayılan = BUGÜNKÜ DAVRANIŞ.** Alan eksikse, yanıt okunamazsa ya da
@@ -20,10 +20,16 @@ class PublicSettingsModel {
   final bool companyRegistrationEnabled;
   final String paymentMode;
 
+  /// FAZ 48 — paneldeki "herkes stoksuz sipariş verebilir" anahtarı. Alan yoksa
+  /// (eski API) kapalı. Giriş yapan müşteride karar kendi ayar yanıtından gelir;
+  /// bu değer misafirin ekranı içindir.
+  final bool orderWithoutStockForAll;
+
   const PublicSettingsModel({
     this.retailRegistrationEnabled = true,
     this.companyRegistrationEnabled = true,
     this.paymentMode = paymentModeGateway,
+    this.orderWithoutStockForAll = false,
   });
 
   /// Anahtarlar okunamadığında kullanılan hâl: bugünkü davranış.
@@ -72,6 +78,7 @@ class PublicSettingsModel {
       companyRegistrationEnabled:
           flag(['companyRegistrationEnabled', 'CompanyRegistrationEnabled', 'companyregistrationenabled']),
       paymentMode: mode(),
+      orderWithoutStockForAll: (data['orderWithoutStockForAll'] ?? data['OrderWithoutStockForAll']) == true,
     );
   }
 
@@ -79,10 +86,12 @@ class PublicSettingsModel {
     bool? retailRegistrationEnabled,
     bool? companyRegistrationEnabled,
     String? paymentMode,
+    bool? orderWithoutStockForAll,
   }) =>
       PublicSettingsModel(
         retailRegistrationEnabled: retailRegistrationEnabled ?? this.retailRegistrationEnabled,
         companyRegistrationEnabled: companyRegistrationEnabled ?? this.companyRegistrationEnabled,
         paymentMode: paymentMode ?? this.paymentMode,
+        orderWithoutStockForAll: orderWithoutStockForAll ?? this.orderWithoutStockForAll,
       );
 }

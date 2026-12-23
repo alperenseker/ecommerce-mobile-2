@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -28,12 +30,28 @@ import 'features/shop/screens/store/store.dart';
 class HomeMenu extends StatelessWidget {
   const HomeMenu({super.key});
 
-  /// Çubuğun yan kenarlara ve ekranın dibine olan uzaklığı.
-  ///
-  /// Dip payı yandan fazla: çubuk ekranın dibinden belirgin biçimde
-  /// **yukarıda** dursun, altından içerik aksın.
+  /// Çubuğun yan kenarlara uzaklığı.
   static const double _barSideMargin = 12.0;
-  static const double _barBottomMargin = 20.0;
+
+  /// Çubuğun ekranın dibine en az uzaklığı (alt payı olmayan telefonlar).
+  static const double _barMinBottomGap = 12.0;
+
+  /// Çubuğun iPhone'un alt güvenli alanına ne kadar indiği.
+  ///
+  /// 🔴 Eskiden güvenli alanın TAMAMI (34) + 20px bırakılıyor, çubuk ekranın
+  /// dibinden 54px yukarıda havada kalıyordu. Ana ekran çizgisi o payın yalnız
+  /// en altındaki ~13px'i kullandığı için çubuk payın içine iniyor: 34 → 22.
+  static const double _homeIndicatorOverlap = 12.0;
+
+  /// Çubuğun altıyla ekranın dibi arasındaki boşluk.
+  ///
+  /// Android'de alt pay sistem düğmelerinin yeri; oraya girilmez, üstüne
+  /// [_barMinBottomGap] eklenir.
+  @visibleForTesting
+  static double barBottomGap({required double safeInset, required TargetPlatform platform}) =>
+      platform == TargetPlatform.iOS
+          ? math.max(_barMinBottomGap, safeInset - _homeIndicatorOverlap)
+          : safeInset + _barMinBottomGap;
 
   /// Yüzen çubuğun yüksekliği ve köşe yarıçapı (hap değil, yumuşak köşe).
   ///
@@ -77,59 +95,65 @@ class HomeMenu extends StatelessWidget {
       /// Gövde çubuğun ALTINA kadar uzanır: içerik çubuğun altından akıp
       /// gidiyor, çubuk sayfanın parçası değil ekranın orada duran bir
       /// katmanı gibi okunuyor. Karşılığında Scaffold, çubuğun kapladığı
-      /// yüksekliği (çubuk + dip payı + cihazın alt güvenli alanı) gövdenin
+      /// yüksekliği (çubuk + altındaki boşluk) gövdenin
       /// `MediaQuery` dolgusuna yazıyor; sekme ekranları listelerinin sonuna
       /// `MediaQuery.paddingOf(context).bottom` kadar pay ekleyerek son
       /// satırın çubuğun altında SAKLI kalmasını önlüyor.
       extendBody: true,
-      bottomNavigationBar: SafeArea(
-        top: false,
-        // Cihazın alt güvenli alanı burada tüketiliyor; sekme satırı aynı
-        // boşluğu bir daha eklemesin diye SafeArea dışarıda duruyor.
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(_barSideMargin, 0, _barSideMargin, _barBottomMargin),
-          child: Container(
-            /// Çubuk ekranın dibine yapışık DEĞİL: kenarlardan boşluklu,
-            /// yuvarlak köşeli, sayfanın üstünde yüzen bir katman.
-            /// Ayrım hem 1px çerçeveyle hem kısık gölgeyle veriliyor —
-            /// TASARIM.md §5 gölgeyi yalnız gerçekten üste çıkan katmanlara
-            /// izin veriyor, yüzen çubuk da onlardan biri.
-            height: _barHeight,
-            decoration: BoxDecoration(
-              color: dark ? TColors.dark : TColors.white,
-              borderRadius: BorderRadius.circular(_barRadius),
-              border: Border.all(
-                color: dark ? TColors.darkBorder : TColors.borderSecondary,
-                width: TSizes.dividerHeight,
-              ),
-              boxShadow: [TShadowStyle.floatingBarShadow],
+      bottomNavigationBar: Padding(
+        // Alt güvenli alan `SafeArea` ile değil burada hesaplanıyor: çubuk
+        // payın bir bölümüne iniyor (bkz. [barBottomGap]).
+        padding: EdgeInsets.fromLTRB(
+          _barSideMargin,
+          0,
+          _barSideMargin,
+          barBottomGap(
+            safeInset: MediaQuery.viewPaddingOf(context).bottom,
+            platform: Theme.of(context).platform,
+          ),
+        ),
+        child: Container(
+          /// Çubuk ekranın dibine yapışık DEĞİL: kenarlardan boşluklu,
+          /// yuvarlak köşeli, sayfanın üstünde yüzen bir katman.
+          /// Ayrım hem 1px çerçeveyle hem kısık gölgeyle veriliyor —
+          /// TASARIM.md §5 gölgeyi yalnız gerçekten üste çıkan katmanlara
+          /// izin veriyor, yüzen çubuk da onlardan biri.
+          height: _barHeight,
+          decoration: BoxDecoration(
+            color: dark ? TColors.darkSurface : TColors.white,
+            borderRadius: BorderRadius.circular(_barRadius),
+            border: Border.all(
+              color: dark ? TColors.darkBorder : TColors.borderSecondary,
+              width: TSizes.dividerHeight,
             ),
-            child: ClipRRect(
-              // Seçim hapı ve dokunma dalgası köşelerden taşmasın.
-              borderRadius: BorderRadius.circular(_barRadius - TSizes.dividerHeight),
-              child: Material(
-                color: Colors.transparent,
-                child: MediaQuery(
-                  /// Kullanıcının yazı ölçeği büyükse sayaç balonu ince
-                  /// çubuğu taşırıyor; ölçek sabitleniyor.
-                  data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
-                  child: Padding(
-                    // İkonları ortalanmış yerlerinden azıcık yukarı iten pay.
-                    padding: const EdgeInsets.only(bottom: _iconLift),
-                    child: Obx(
-                      () => Row(
-                        children: [
-                          _tab(controller, 0, Iconsax.home),
-                          _tab(controller, 1, Iconsax.shop),
-                          _tab(
-                            controller,
-                            2,
-                            Iconsax.shopping_bag,
-                            count: CartController.instance.noOfCartItems.value,
-                          ),
-                          _tab(controller, 3, Iconsax.user),
-                        ],
-                      ),
+            boxShadow: [TShadowStyle.floatingBarShadow],
+          ),
+          child: ClipRRect(
+            // Seçim hapı ve dokunma dalgası köşelerden taşmasın.
+            borderRadius: BorderRadius.circular(_barRadius - TSizes.dividerHeight),
+            child: Material(
+              color: Colors.transparent,
+              child: MediaQuery(
+                /// Kullanıcının yazı ölçeği büyükse sayaç balonu ince
+                /// çubuğu taşırıyor; ölçek sabitleniyor.
+                data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
+                child: Padding(
+                  // İkonları ortalanmış yerlerinden azıcık yukarı iten pay.
+                  padding: const EdgeInsets.only(bottom: _iconLift),
+                  child: Obx(
+                    () => Row(
+                      children: [
+                        _tab(controller, dark, 0, Iconsax.home),
+                        _tab(controller, dark, 1, Iconsax.shop),
+                        _tab(
+                          controller,
+                          dark,
+                          2,
+                          Iconsax.shopping_bag,
+                          count: CartController.instance.noOfCartItems.value,
+                        ),
+                        _tab(controller, dark, 3, Iconsax.user),
+                      ],
                     ),
                   ),
                 ),
@@ -147,9 +171,13 @@ class HomeMenu extends StatelessWidget {
   /// [count] sıfırdan büyükse sayaç balonu çizilir (sepet). Sıfırsa balon HİÇ
   /// çizilmez — "0" yazan balon boş sepette de dikkat çekiyordu. Balon rengi
   /// TASARIM.md §2'deki `deal`.
-  Widget _tab(AppScreenController controller, int index, IconData icon, {int count = 0}) {
+  Widget _tab(AppScreenController controller, bool dark, int index, IconData icon, {int count = 0}) {
     final selected = controller.selectedMenu.value == index;
-    Widget child = Icon(icon, size: _iconSize, color: selected ? TColors.primary : TColors.darkGrey);
+    Widget child = Icon(
+      icon,
+      size: _iconSize,
+      color: selected ? (dark ? TColors.primaryOnDark : TColors.primary) : TColors.darkGrey,
+    );
     if (count > 0) {
       child = Badge(
         backgroundColor: TColors.deal,
@@ -172,7 +200,9 @@ class HomeMenu extends StatelessWidget {
                 width: _indicatorWidth,
                 height: _indicatorHeight,
                 decoration: BoxDecoration(
-                  color: selected ? TColors.primary.withValues(alpha: 0.12) : Colors.transparent,
+                  color: selected
+                      ? (dark ? TColors.darkAccent : TColors.primary.withValues(alpha: 0.12))
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(_indicatorHeight / 2),
                 ),
               ),
@@ -203,6 +233,9 @@ class AppScreenController extends GetxController {
 
   /// Yan menüyü açar (başlıktaki menü düğmesi çağırır).
   void openMenu() => scaffoldKey.currentState?.openDrawer();
+
+  /// Sepet sekmesine geçer.
+  void openCart() => selectedMenu.value = 2;
 
   /// Dört sekme: ana sayfa · mağaza · sepet · profil.
   ///

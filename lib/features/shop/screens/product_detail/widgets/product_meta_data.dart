@@ -1,4 +1,4 @@
-/// Ürün künyesi: ad · ürün kodu · stok hapı · puan · fiyat kutusu.
+/// Ürün künyesi: ad · ürün kodu · puan · fiyat kutusu.
 ///
 /// TASARIM.md §6 ve web `pages/product.js` → `priceBoxHtml`:
 ///   * fiyat `w800`, `textPrimary` (renkli değil),
@@ -12,7 +12,6 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../../../../common/widgets/images/t_circular_image.dart';
-import '../../../../../common/widgets/products/product_cards/widgets/product_stock_badge.dart';
 import '../../../../../common/widgets/texts/t_brand_title_text_with_verified_icon.dart';
 import '../../../../../common/widgets/texts/t_product_price_text.dart';
 import '../../../../../utils/constants/colors.dart';
@@ -43,21 +42,14 @@ class TProductMetaData extends StatelessWidget {
         ),
         const SizedBox(height: TSizes.spaceBtwItems / 1.5),
 
-        /// -- Ürün kodu · stok hapı
-        Wrap(
-          spacing: TSizes.sm,
-          runSpacing: TSizes.xs,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            if ((product.sku ?? '').isNotEmpty)
-              Text(
-                '${TTexts.sku.tr}: ${product.sku}',
-                style: Theme.of(context).textTheme.bodyMedium!.apply(color: TColors.darkGrey),
-              ),
-            ProductStockBadge(product: product),
-          ],
-        ),
-        const SizedBox(height: TSizes.spaceBtwItems / 1.5),
+        /// -- Ürün kodu
+        if ((product.sku ?? '').isNotEmpty) ...[
+          Text(
+            '${TTexts.sku.tr}: ${product.sku}',
+            style: Theme.of(context).textTheme.bodyMedium!.apply(color: TColors.darkGrey),
+          ),
+          const SizedBox(height: TSizes.spaceBtwItems / 1.5),
+        ],
 
         /// -- Puan + yorum sayısı. Yorumu olmayan üründe sıfır yıldız satırı
         ///    çizilmez (kart ile aynı kural, bkz. `TProductRatingText`).

@@ -9,7 +9,7 @@
 ///   1. kullanıcı başlığı (girişsizse "giriş yap")
 ///   2. **hesabım** — siparişler · adresler · bildirimler
 ///   3. **kategoriler** — eski ağaç, olduğu gibi (değişken derinlik)
-///   4. **uygulama** — canlı destek · dil · ayarlar
+///   4. **uygulama** — canlı destek · dil · tema · ayarlar
 ///   5. altta sabit: çıkış (girişsizse giriş)
 ///
 /// Favoriler, sepet ve mağaza BİLEREK yok: üçü de alt gezinmenin sekmesi,
@@ -26,6 +26,7 @@ import 'package:iconsax/iconsax.dart';
 
 import '../../../data/repositories/authentication/authentication_repository.dart';
 import '../../../features/personalization/controllers/user_controller.dart';
+import '../../../features/personalization/screens/setting/widgets/theme_picker.dart';
 import '../../../features/shop/controllers/categories_controller.dart';
 import '../../../features/shop/models/category_model.dart';
 import '../../../features/shop/screens/all_products/all_products.dart';
@@ -122,6 +123,14 @@ class TAppSidebar extends StatelessWidget {
                   onTap: () => _go(context, TRoutes.language),
                 ),
                 _MenuTile(
+                  icon: Iconsax.brush_2,
+                  label: TTexts.theme.tr,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    TThemePicker.show();
+                  },
+                ),
+                _MenuTile(
                   icon: Iconsax.setting_2,
                   label: TTexts.accountSetting.tr,
                   onTap: () => _go(context, TRoutes.settings),
@@ -171,7 +180,7 @@ class _Header extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerRight,
                   child: IconButton(
-                    icon: const Icon(Iconsax.close_circle, color: TColors.darkerGrey),
+                    icon: Icon(Iconsax.close_circle, color: dark ? TColors.light : TColors.darkerGrey),
                     tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                     onPressed: () => Navigator.of(context).pop(),
                   ),
@@ -182,7 +191,7 @@ class _Header extends StatelessWidget {
                       image: image,
                       isNetworkImage: image.isNotEmpty,
                       placeholderIcon: Iconsax.user,
-                      placeholderIconColor: TColors.primary,
+                      placeholderIconColor: TColors.primaryInk(context),
                       width: 52,
                       height: 52,
                       padding: 0,
@@ -313,7 +322,7 @@ class _MenuTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = THelperFunctions.isDarkMode(context);
     final foreground = color ?? (dark ? TColors.light : TColors.textPrimary);
-    final iconColor = color ?? TColors.primary;
+    final iconColor = color ?? TColors.primaryInk(context);
 
     return InkWell(
       onTap: onTap,
@@ -403,7 +412,7 @@ class _CategoryNode extends StatelessWidget {
                   color: dark ? TColors.darkSurface : TColors.lightGrey,
                   borderRadius: BorderRadius.circular(TSizes.borderRadiusMd),
                 ),
-                child: const Icon(Iconsax.category_2, size: 18, color: TColors.primary),
+                child: Icon(Iconsax.category_2, size: 18, color: TColors.primaryInk(context)),
               )
             : Icon(Iconsax.folder_2, size: 16, color: TColors.darkGrey),
         title: Text(

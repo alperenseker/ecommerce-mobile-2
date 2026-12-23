@@ -202,7 +202,7 @@ class _AddressSection extends StatelessWidget {
             color: dark ? TColors.darkAccent : TColors.accent,
             child: Row(
               children: [
-                Icon(icon, size: 18, color: TColors.primary),
+                Icon(icon, size: 18, color: TColors.primaryInk(context)),
                 const SizedBox(width: TSizes.sm),
                 Expanded(
                   child: Text(title, style: Theme.of(context).textTheme.titleMedium),
@@ -220,11 +220,11 @@ class _AddressSection extends StatelessWidget {
                           Text(
                             TTexts.editAddress.tr,
                             style: Theme.of(context).textTheme.labelLarge!.apply(
-                              color: TColors.primary,
+                              color: TColors.primaryInk(context),
                             ),
                           ),
                           const SizedBox(width: TSizes.xs),
-                          const Icon(Iconsax.arrow_right_3, size: 14, color: TColors.primary),
+                          Icon(Iconsax.arrow_right_3, size: 14, color: TColors.primaryInk(context)),
                         ],
                       ),
                     ),
@@ -370,7 +370,7 @@ class _SavedAddressCard extends StatelessWidget {
                     color: dark ? TColors.darkAccent : TColors.accent,
                     borderRadius: BorderRadius.circular(TSizes.borderRadiusMd),
                   ),
-                  child: const Icon(Iconsax.location, size: 18, color: TColors.primary),
+                  child: Icon(Iconsax.location, size: 18, color: TColors.primaryInk(context)),
                 ),
                 const SizedBox(width: TSizes.md),
                 Expanded(

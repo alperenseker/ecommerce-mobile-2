@@ -28,8 +28,8 @@ class TTabBar extends StatelessWidget implements PreferredSizeWidget {
       child: TabBar(
         tabs: tabs,
         isScrollable: true,
-        indicatorColor: TColors.primary,
-        labelColor: TColors.primary,
+        indicatorColor: TColors.primaryInk(context),
+        labelColor: TColors.primaryInk(context),
         unselectedLabelColor: TColors.darkGrey,
       ),
     );

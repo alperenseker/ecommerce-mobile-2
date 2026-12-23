@@ -11,10 +11,10 @@
 //   • ara toplam: `salePrice` değil `price` (FAZ 05).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:t_utils/utils/constants/enums.dart';
-import 'package:tstore_ecommerce_app/features/shop/models/cart_item_model.dart';
-import 'package:tstore_ecommerce_app/features/shop/models/order_group_model.dart';
-import 'package:tstore_ecommerce_app/features/shop/models/order_model.dart';
-import 'package:tstore_ecommerce_app/utils/helpers/erp_source_helper.dart';
+import 'package:sieger/features/shop/models/cart_item_model.dart';
+import 'package:sieger/features/shop/models/order_group_model.dart';
+import 'package:sieger/features/shop/models/order_model.dart';
+import 'package:sieger/utils/helpers/erp_source_helper.dart';
 
 /// Canlı `GET /api/order/groups/user/{userId}` yanıtındaki ilk grubun kısaltılmış
 /// hâli (iki şirketli alışveriş).

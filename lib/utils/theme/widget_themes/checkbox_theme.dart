@@ -33,7 +33,9 @@ class TCheckboxTheme {
   /// Karanlık tema
   static CheckboxThemeData darkCheckboxTheme = CheckboxThemeData(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TSizes.xs)),
-    side: const BorderSide(width: 1.5, color: TColors.darkBorder),
+    // `darkBorder` kart zeminiyle neredeyse aynı renk; boş kutu seçilmiyordu
+    // (iade formunda ürün seçimi, girişte "beni hatırla").
+    side: const BorderSide(width: 1.5, color: TColors.darkGrey),
     checkColor: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.selected)) {
         return TColors.white;

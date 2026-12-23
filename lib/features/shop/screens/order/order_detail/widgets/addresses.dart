@@ -146,7 +146,7 @@ class _OrderAddressesState extends State<OrderAddresses> {
               ? _AddressBlock(address: _billingAddress!)
               : Text(
                   TTexts.billingAddressSubTitle.tr,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
         ],
       ),
@@ -205,7 +205,7 @@ class _AddressBlock extends StatelessWidget {
             flex: 2,
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             ),
           ),
           Expanded(

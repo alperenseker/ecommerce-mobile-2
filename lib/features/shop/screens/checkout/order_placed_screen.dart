@@ -27,6 +27,7 @@ import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/constants/text_strings.dart';
 import '../../../../utils/formatters/formatter.dart';
+import '../../../../utils/helpers/helper_functions.dart';
 import '../../controllers/product/order_controller.dart';
 import '../../models/order_group_model.dart';
 import '../../models/order_model.dart';
@@ -230,6 +231,8 @@ class _SingleOrderNumber extends StatelessWidget {
     return TRoundedContainer(
       showBorder: true,
       radius: TSizes.borderRadiusMd,
+      // Zemin verilmezse kutu koyu temada da beyaz kalıyor, yazı okunmuyordu.
+      backgroundColor: THelperFunctions.isDarkMode(context) ? TColors.darkContainer : TColors.white,
       padding: const EdgeInsets.all(TSizes.md),
       width: double.infinity,
       child: Column(
@@ -238,7 +241,7 @@ class _SingleOrderNumber extends StatelessWidget {
           const SizedBox(height: TSizes.xs),
           Text(
             number,
-            style: Theme.of(context).textTheme.titleLarge!.apply(color: TColors.primary),
+            style: Theme.of(context).textTheme.titleLarge!.apply(color: TColors.primaryInk(context)),
             textAlign: TextAlign.center,
           ),
           if (company.isNotEmpty) ...[
@@ -253,7 +256,7 @@ class _SingleOrderNumber extends StatelessWidget {
                 Text(TTexts.totalPayment.tr, style: Theme.of(context).textTheme.titleMedium),
                 Text(
                   TFormatter.formatCurrency(totalAmount),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: TColors.primary),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: TColors.primaryInk(context)),
                 ),
               ],
             ),
@@ -282,6 +285,8 @@ class _SplitPurchaseSummary extends StatelessWidget {
     return TRoundedContainer(
       showBorder: true,
       radius: TSizes.borderRadiusMd,
+      // Zemin verilmezse kutu koyu temada da beyaz kalıyor, yazı okunmuyordu.
+      backgroundColor: THelperFunctions.isDarkMode(context) ? TColors.darkContainer : TColors.white,
       padding: const EdgeInsets.all(TSizes.md),
       width: double.infinity,
       child: Column(
@@ -295,7 +300,7 @@ class _SplitPurchaseSummary extends StatelessWidget {
                 const SizedBox(height: TSizes.xs),
                 Text(
                   purchaseNumber,
-                  style: Theme.of(context).textTheme.titleLarge!.apply(color: TColors.primary),
+                  style: Theme.of(context).textTheme.titleLarge!.apply(color: TColors.primaryInk(context)),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: TSizes.xs),
@@ -351,7 +356,7 @@ class _SplitPurchaseSummary extends StatelessWidget {
               Text(TTexts.totalPayment.tr, style: Theme.of(context).textTheme.titleMedium),
               Text(
                 TFormatter.formatCurrency(totalAmount),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: TColors.primary),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: TColors.primaryInk(context)),
               ),
             ],
           ),

@@ -13,7 +13,6 @@ import '../../../../data/repositories/product/api_products_repository.dart';
 import '../../../../utils/constants/enums.dart';
 import '../../../../utils/constants/text_strings.dart';
 import '../../../../utils/popups/loaders.dart';
-import '../../../personalization/controllers/user_settings_controller.dart';
 import '../../models/product_model.dart';
 
 class ProductController extends GetxController {
@@ -177,26 +176,6 @@ class ProductController extends GetxController {
 
     final percentage = (1 - currentPrice / oldPrice) * 100;
     return percentage.toStringAsFixed(0);
-  }
-
-  /// -- Ürünün stok durumu metni
-  ///
-  /// Stokta olmayan ürün, kullanıcıda `CanOrderWithoutStock` yetkisi varsa
-  /// "stokta yok" yerine "ön sipariş" der (bkz. [ProductStockBadge]).
-  String getProductStockStatus(ProductModel product) {
-    final bool inStock;
-    if (product.productType.name == ProductType.simple.name) {
-      inStock = product.stock > 0 && !(product.isOutOfStock ?? false);
-    } else {
-      final stock = product.variations?.fold(0, (previousValue, element) => previousValue + element.stock);
-      inStock = stock != null && stock > 0;
-    }
-
-    if (inStock) return TTexts.inStock.tr;
-
-    final canOrderWithoutStock =
-        Get.isRegistered<UserSettingsController>() && UserSettingsController.instance.canOrderWithoutStock;
-    return canOrderWithoutStock ? TTexts.preOrder.tr : TTexts.outOfStock.tr;
   }
 
   Future<void> updateProductStock(String productId, int quantitySold, String variationId) async {

@@ -69,7 +69,7 @@ class TSearchContainer extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(icon, color: TColors.primary, size: TSizes.iconSm + 4),
+                Icon(icon, color: TColors.primaryInk(context), size: TSizes.iconSm + 4),
                 const SizedBox(width: TSizes.sm + 2),
                 Expanded(
                   child: Text(

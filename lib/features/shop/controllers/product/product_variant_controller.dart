@@ -69,13 +69,13 @@ class ProductVariantController extends GetxController {
     return !variants.value.colorsDistinguishVariants;
   }
 
-  /// Kullanıcı stoksuz sipariş verebiliyor mu.
+  /// Kullanıcı açık olan ürünün şirketinde stoksuz sipariş verebiliyor mu.
   ///
   /// `lazyPut` ile kayıtlı controller `isRegistered` demeden kurulmuş
   /// olmayabilir; `isPrepared` de sorulur, yoksa yetki hiç okunmaz.
   bool get _canOrderWithoutStock =>
       (Get.isRegistered<UserSettingsController>() || Get.isPrepared<UserSettingsController>()) &&
-      UserSettingsController.instance.canOrderWithoutStock;
+      UserSettingsController.instance.canOrderWithoutStockFor(displayProduct.value.erpSource);
 
   /// Liste modundaki bir satır tıklanabilir mi.
   bool isVariantOrderable(VariantItem v) =>

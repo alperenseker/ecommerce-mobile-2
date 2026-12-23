@@ -99,7 +99,7 @@ class ReturnRequestDetailScreen extends StatelessWidget {
 
   Widget _section(BuildContext context, {required String title, required Widget child, IconData? icon, Color? iconColor}) {
     final dark = THelperFunctions.isDarkMode(context);
-    final color = iconColor ?? TColors.primary;
+    final color = iconColor ?? TColors.primaryInk(context);
 
     return TRoundedContainer(
       showBorder: true,
@@ -239,7 +239,7 @@ class ReturnRequestDetailScreen extends StatelessWidget {
           if (request.returnItems.isEmpty)
             Text(
               TTexts.orderNoItems.tr,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             )
           else
             for (final item in request.returnItems)
@@ -286,7 +286,7 @@ class ReturnRequestDetailScreen extends StatelessWidget {
                                 style: Theme.of(context)
                                     .textTheme
                                     .labelLarge
-                                    ?.copyWith(color: TColors.textSecondary),
+                                    ?.copyWith(color: TColors.secondaryInk(context)),
                               ),
                               Text(
                                 TFormatter.formatCurrency(item.unitPrice),
@@ -313,13 +313,13 @@ class ReturnRequestDetailScreen extends StatelessWidget {
             const SizedBox(height: TSizes.sm),
             Text(
               TTexts.customerNotes.tr,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             ),
             const SizedBox(height: TSizes.xs),
             TRoundedContainer(
               padding: const EdgeInsets.all(TSizes.sm),
               radius: TSizes.borderRadiusSm,
-              backgroundColor: TColors.softGrey,
+              backgroundColor: THelperFunctions.isDarkMode(context) ? TColors.darkSurface : TColors.softGrey,
               child: Text(request.description, style: Theme.of(context).textTheme.bodyMedium),
             ),
           ],
@@ -338,7 +338,7 @@ class ReturnRequestDetailScreen extends StatelessWidget {
             flex: 2,
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             ),
           ),
           Expanded(
@@ -406,7 +406,11 @@ class ReturnRequestDetailScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: TSizes.sm),
-          Text(request.adminNote!, style: Theme.of(context).textTheme.bodyMedium),
+          // Kutu iki temada da açık mavi; yazı temaya uyarsa koyuda okunmuyor.
+          Text(
+            request.adminNote!,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: TColors.textPrimary),
+          ),
           if (request.approvedAt != null || request.rejectedAt != null) ...[
             const SizedBox(height: TSizes.xs),
             Text(
@@ -524,7 +528,7 @@ class ReturnRequestDetailScreen extends StatelessWidget {
                       if (entry.subtitle.isNotEmpty)
                         Text(
                           entry.subtitle,
-                          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                         ),
                     ],
                   ),
@@ -577,7 +581,9 @@ class ReturnRequestDetailScreen extends StatelessWidget {
       padding: const EdgeInsets.all(TSizes.defaultSpace),
       decoration: BoxDecoration(
         color: dark ? TColors.dark : TColors.white,
-        border: const Border(top: BorderSide(color: TColors.borderSecondary, width: TSizes.dividerHeight)),
+        border: Border(
+          top: BorderSide(color: dark ? TColors.darkBorder : TColors.borderSecondary, width: TSizes.dividerHeight),
+        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -593,7 +599,7 @@ class ReturnRequestDetailScreen extends StatelessWidget {
           Text(
             hint,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
           ),
         ],
       ),

@@ -21,7 +21,7 @@ class TTextButtonTheme {
   /* -- Karanlık tema -- */
   static final darkTextButtonTheme = TextButtonThemeData(
     style: TextButton.styleFrom(
-      foregroundColor: TColors.primary,
+      foregroundColor: TColors.primaryOnDark,
       textStyle: const TextStyle(fontWeight: FontWeight.w600, fontFamily: 'Poppins'),
     ),
   );

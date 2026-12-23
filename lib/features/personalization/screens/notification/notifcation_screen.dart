@@ -102,7 +102,7 @@ class NotificationScreen extends StatelessWidget {
                                     child: Icon(
                                       Iconsax.notification_bing,
                                       size: 18,
-                                      color: seen ? TColors.darkGrey : TColors.primary,
+                                      color: seen ? TColors.darkGrey : TColors.primaryInk(context),
                                     ),
                                   ),
                                   const SizedBox(width: TSizes.md),

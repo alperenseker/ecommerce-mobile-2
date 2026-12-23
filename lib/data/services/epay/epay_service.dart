@@ -21,8 +21,9 @@ class TEpayService {
   TEpayService._();
 
   /// Server-to-server payment notification endpoint (authoritative payment
-  /// result). Same absolute URL as the web `EPAY.postLink`.
-  static const String postLink = 'https://ecom.aycom.kz:5006/api/payments/epay-postlink';
+  /// result). Same absolute URL as the web `EPAY.postLink` (API-2, `/ecommerce2`
+  /// önekli): fores'inki olursa banka sonucu yanlış API'ye bildirir.
+  static const String postLink = '${THttpClient.baseUrl}payments/epay-postlink';
 
   static const String currency = 'KZT';
 

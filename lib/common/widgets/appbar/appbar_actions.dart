@@ -18,6 +18,7 @@ import '../../../routes/routes.dart';
 import '../../../utils/constants/colors.dart';
 import '../../../utils/constants/sizes.dart';
 import '../../../utils/constants/text_strings.dart';
+import '../../../utils/helpers/helper_functions.dart';
 
 class TAppBarActions extends StatelessWidget {
   const TAppBarActions({super.key, this.showNotifications = true});
@@ -27,12 +28,16 @@ class TAppBarActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = THelperFunctions.isDarkMode(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (showNotifications)
           IconButton(
-            icon: const Icon(Iconsax.notification, color: TColors.iconPrimaryLight),
+            icon: Icon(
+              Iconsax.notification,
+              color: dark ? TColors.light : TColors.iconPrimaryLight,
+            ),
             tooltip: TTexts.notifications.tr,
             onPressed: () => Get.toNamed(TRoutes.notification),
           ),

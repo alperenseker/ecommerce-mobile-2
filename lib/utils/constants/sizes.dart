@@ -61,8 +61,8 @@ class TSizes {
 
   /// FAZ 04 — ürün kartının ızgara hücresi ölçüleri.
   ///
-  /// Referansın 270px'lik hücresi yeni kartı (başlık + puan + fiyat + stok hapı
-  /// + "sepete ekle" düğmesi) taşırıyordu; 320px genişlikte denenip bu üç
+  /// Referansın 270px'lik hücresi yeni kartı (başlık + puan + fiyat +
+  /// "sepete ekle" düğmesi) taşırıyordu; 320px genişlikte denenip bu üç
   /// değere oturtuldu. **Ürün ızgarası çizen her yer bunları kullanmalı**,
   /// yoksa kartlar bir ekranda taşar, ötekinde boşluk bırakır.
   static const double productCardHeight = 330.0;

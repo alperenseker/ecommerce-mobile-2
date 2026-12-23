@@ -126,7 +126,7 @@ class TSettingsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = THelperFunctions.isDarkMode(context);
     final authRepo = AuthenticationRepository.instance;
-    final accent = danger ? TColors.error : TColors.primary;
+    final accent = danger ? TColors.error : TColors.primaryInk(context);
 
     final effectiveOnTap = locked
         ? null
@@ -178,7 +178,7 @@ class TSettingsRow extends StatelessWidget {
             ),
             if (value != null && value!.isNotEmpty) ...[
               const SizedBox(width: TSizes.sm),
-              Flexible(
+              Expanded(
                 child: Text(
                   value!,
                   textAlign: TextAlign.right,
@@ -222,7 +222,7 @@ class TCountPill extends StatelessWidget {
       ),
       child: Text(
         '$count',
-        style: Theme.of(context).textTheme.labelLarge!.apply(color: TColors.primary),
+        style: Theme.of(context).textTheme.labelLarge!.apply(color: TColors.primaryInk(context)),
       ),
     );
   }

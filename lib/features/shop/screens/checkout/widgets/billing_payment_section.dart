@@ -100,13 +100,13 @@ class _TMethodPick extends StatelessWidget {
           showBorder: true,
           radius: TSizes.borderRadiusMd,
           padding: const EdgeInsets.all(TSizes.md),
-          borderColor: selected ? TColors.primary : TColors.borderSecondary,
+          borderColor: selected ? TColors.primary : (dark ? TColors.darkBorder : TColors.borderSecondary),
           backgroundColor: selected
               ? (dark ? TColors.darkContainer : TColors.accent)
               : (dark ? TColors.dark : TColors.white),
           child: Row(
             children: [
-              Icon(icon, size: TSizes.iconMd, color: selected ? TColors.primary : TColors.darkGrey),
+              Icon(icon, size: TSizes.iconMd, color: selected ? TColors.primaryInk(context) : TColors.darkGrey),
               const SizedBox(width: TSizes.spaceBtwItems),
               Expanded(
                 child: Column(

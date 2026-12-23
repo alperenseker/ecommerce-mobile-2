@@ -60,7 +60,7 @@ class PurchaseGroupView extends StatelessWidget {
                   children: [
                     Text(
                       TTexts.paymentStatus.tr,
-                      style: theme.textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+                      style: theme.textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
                     ),
                     TStatusBadge.payment(status: group.paymentStatus),
                   ],
@@ -121,7 +121,7 @@ class PurchaseGroupView extends StatelessWidget {
             flex: 2,
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             ),
           ),
           Expanded(
@@ -158,7 +158,7 @@ class _SubOrderCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: TSizes.md, vertical: TSizes.sm),
             decoration: BoxDecoration(
-              color: dark ? TColors.darkerGrey : TColors.lightContainer,
+              color: dark ? TColors.darkSurface : TColors.lightContainer,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(TSizes.cardRadiusMd)),
             ),
             child: Row(
@@ -265,7 +265,7 @@ class _GroupItemLine extends StatelessWidget {
                 Text(item.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyLarge),
                 Text(
                   '${item.quantity} × ${TFormatter.formatCurrency(item.unitPrice)}',
-                  style: theme.textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                  style: theme.textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
               ],
             ),

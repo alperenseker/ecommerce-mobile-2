@@ -6,13 +6,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/common/widgets/login_signup/otp_code_field.dart';
-import 'package:tstore_ecommerce_app/features/authentication/controllers/signup_controller.dart';
-import 'package:tstore_ecommerce_app/features/authentication/screens/login/login.dart';
-import 'package:tstore_ecommerce_app/features/authentication/screens/signup/signup.dart';
-import 'package:tstore_ecommerce_app/features/personalization/controllers/public_settings_controller.dart';
-import 'package:tstore_ecommerce_app/features/personalization/models/public_settings_model.dart';
-import 'package:tstore_ecommerce_app/utils/theme/theme.dart';
+import 'package:sieger/common/widgets/login_signup/otp_code_field.dart';
+import 'package:sieger/features/authentication/controllers/signup_controller.dart';
+import 'package:sieger/features/authentication/screens/login/login.dart';
+import 'package:sieger/features/authentication/screens/signup/signup.dart';
+import 'package:sieger/features/personalization/controllers/public_settings_controller.dart';
+import 'package:sieger/features/personalization/models/public_settings_model.dart';
+import 'package:sieger/utils/theme/theme.dart';
 
 /// Ağa çıkmayan sahte anahtar denetleyicisi: `onInit` içindeki yükleme
 /// atlanıyor, değer testin verdiği gibi kalıyor.

@@ -4,7 +4,7 @@
 /// ürünün eksik girilmiş gibi görünmesine yol açıyor. Hiç veri yoksa bölüm
 /// tamamen gizlenir. Web `pages/product.js` → `specsHtml` ile aynı liste ve
 /// aynı sıra: ürün kodu · barkod · şirket · ölçü · ağırlıklar · en/boy/derinlik
-/// · hacim · koli içi adet · KDV (+ stok durumu, referans mobilden).
+/// · hacim · koli içi adet · KDV.
 library;
 
 import 'package:flutter/material.dart';
@@ -15,7 +15,6 @@ import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/constants/text_strings.dart';
 import '../../../../../utils/helpers/erp_source_helper.dart';
-import '../../../controllers/product/product_controller.dart';
 import '../../../models/product_model.dart';
 
 class TProductSpecification extends StatelessWidget {
@@ -67,7 +66,6 @@ class TProductSpecification extends StatelessWidget {
     add(TTexts.barcode.tr, product.barcode);
     // Şirket (1C kaynağı). Kod çözülemezse boş döner ve satır çizilmez.
     add(TTexts.company.tr, TErpSource.label(product.erpSource));
-    add(TTexts.stockStatus.tr, ProductController.instance.getProductStockStatus(product));
     add(TTexts.size.tr, product.size);
     add(TTexts.unitWeight.tr, measure(product.weight, 'kg'));
     add(TTexts.weightNet.tr, measure(product.weightNet, 'kg'));

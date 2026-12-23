@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
 
     <application
-        android:label="Fores"
+        android:label="SIEGER"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

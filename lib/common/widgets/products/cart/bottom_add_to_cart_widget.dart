@@ -1,9 +1,7 @@
 /// Ürün detayının altına sabitlenen eylem çubuğu: miktar seçici + "sepete ekle".
 ///
-/// Stok kuralı tek kaynaktan ([TProductStock]) okunur:
-///   stokta var → düğme açık · **ön sipariş** (stoksuz sipariş yetkisi olan
-///   bayi) → düğme AÇIK · stok yok + yetki yok → düğme KAPALI ve "stokta yok".
-/// "Stokta yok" ile "siparişe kapalı" aynı şey değildir.
+/// Kural [CartController.isProductOrderable]'da: eklenemeyen üründe miktar
+/// seçici ve düğme aynı yazıyla kapalı durur; stok yazılmaz (FAZ 48).
 ///
 /// 🔴 Miktar `CartController.productQuantityInCart` üzerinden okunur: ürün
 /// sepetteyse alan sepetteki adetle açılır, "sepete ekle" o adeti **yazar**
@@ -22,9 +20,7 @@ import '../../../../features/shop/controllers/product/cart_controller.dart';
 import '../../../../features/shop/models/product_model.dart';
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
-import '../../../../utils/constants/text_strings.dart';
 import '../../../../utils/helpers/helper_functions.dart';
-import '../product_cards/widgets/product_stock_badge.dart';
 import 'add_remove_cart_button.dart';
 
 class TBottomAddToCart extends StatefulWidget {
@@ -55,10 +51,8 @@ class _TBottomAddToCartState extends State<TBottomAddToCart> {
     // kalkar.
     final keyboardInset = MediaQuery.of(context).viewInsets.bottom;
 
-    final stockState = TProductStock.resolve(widget.product);
-    final orderable = stockState.canOrder;
-
     return Obx(() {
+      final orderable = _cart.isProductOrderable(widget.product);
       // Miktar 0'a inerse eklenecek bir şey yoktur.
       final quantity = _quantity;
       final isActive = orderable && quantity >= 1;
@@ -85,7 +79,7 @@ class _TBottomAddToCartState extends State<TBottomAddToCart> {
           ),
           child: Row(
             children: [
-              /// Miktar seçici — stok yoksa ve ön sipariş de yoksa kapalı.
+              /// Miktar seçici — ürün eklenemiyorsa kapalı.
               TProductQuantityWithAddRemoveButton(
                 quantity: quantity,
                 add: orderable ? () => _setQuantity(quantity + 1) : null,
@@ -102,14 +96,16 @@ class _TBottomAddToCartState extends State<TBottomAddToCart> {
                   height: TSizes.buttonHeight,
                   child: ElevatedButton(
                     onPressed: isActive ? _addToCart : null,
+                    // Kapalı düğmede temanın indigo çerçevesi durmasın.
+                    style: isActive ? null : ElevatedButton.styleFrom(side: BorderSide.none),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(orderable ? Iconsax.shopping_bag : Iconsax.slash, size: TSizes.iconSm),
+                        const Icon(Iconsax.shopping_bag, size: TSizes.iconSm),
                         const SizedBox(width: TSizes.sm),
                         Flexible(
                           child: Text(
-                            (orderable ? TTexts.addToBag : TTexts.outOfStock).tr,
+                            _cart.cartButtonText(widget.product),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),

@@ -165,13 +165,13 @@ class _ChatListTile extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.bodyMedium!.apply(
-                color: TColors.textSecondary,
+                color: TColors.secondaryInk(context),
               ),
         ),
         trailing: Text(
           TimeOfDay.fromDateTime(chat.lastMessageTime).format(context),
           style: Theme.of(context).textTheme.labelLarge!.apply(
-                color: TColors.textSecondary,
+                color: TColors.secondaryInk(context),
               ),
         ),
         onTap: () => Get.toNamed(TRoutes.chat, parameters: {'id': chat.id}),

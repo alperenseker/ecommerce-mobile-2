@@ -238,12 +238,12 @@ class _AccountTypeChip extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: TSizes.iconSm, color: selected ? TColors.primary : null),
+            Icon(icon, size: TSizes.iconSm, color: selected ? TColors.primaryInk(context) : null),
             const SizedBox(width: TSizes.sm),
             Text(
               label,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: selected ? TColors.primary : null,
+                    color: selected ? TColors.primaryInk(context) : null,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
                   ),
             ),

@@ -88,7 +88,7 @@ class NotificationDetailScreen extends StatelessWidget {
 
                 Text(
                   TTexts.notificationTitleLabel.tr,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
                 const SizedBox(height: TSizes.xs),
                 Text(notification.title.tr, style: Theme.of(context).textTheme.titleLarge),
@@ -96,14 +96,14 @@ class NotificationDetailScreen extends StatelessWidget {
 
                 Text(
                   TTexts.notificationMessageLabel.tr,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
                 const SizedBox(height: TSizes.xs),
                 Text(notification.body, style: Theme.of(context).textTheme.bodyLarge),
                 const SizedBox(height: TSizes.sm),
                 Text(
                   notification.formattedDate,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
                 const SizedBox(height: TSizes.spaceBtwSections),
 

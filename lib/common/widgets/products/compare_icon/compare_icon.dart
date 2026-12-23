@@ -42,7 +42,7 @@ class TCompareIcon extends StatelessWidget {
         size: size,
         showBorder: true,
         icon: Iconsax.arrow_swap_horizontal,
-        color: controller.isInCompare(productId) ? TColors.primary : null,
+        color: controller.isInCompare(productId) ? TColors.primaryInk(context) : null,
         onPressed: () => _toggle(controller),
       ),
     );

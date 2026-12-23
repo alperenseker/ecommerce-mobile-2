@@ -7,17 +7,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tstore_ecommerce_app/data/repositories/product/api_products_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/reviews/api_reviews_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/settings/api_settings_repository.dart';
-import 'package:tstore_ecommerce_app/data/repositories/user/api_user_repository.dart';
-import 'package:tstore_ecommerce_app/features/shop/controllers/product/product_controller.dart';
-import 'package:tstore_ecommerce_app/features/shop/controllers/review_controller.dart';
-import 'package:tstore_ecommerce_app/features/shop/models/product_model.dart';
-import 'package:tstore_ecommerce_app/features/shop/models/product_variants_model.dart';
-import 'package:tstore_ecommerce_app/features/shop/screens/product_detail/widgets/product_meta_data.dart';
-import 'package:tstore_ecommerce_app/features/shop/screens/product_detail/widgets/product_specification.dart';
-import 'package:tstore_ecommerce_app/utils/theme/theme.dart';
+import 'package:sieger/data/repositories/product/api_products_repository.dart';
+import 'package:sieger/data/repositories/reviews/api_reviews_repository.dart';
+import 'package:sieger/data/repositories/settings/api_settings_repository.dart';
+import 'package:sieger/data/repositories/user/api_user_repository.dart';
+import 'package:sieger/features/shop/controllers/product/product_controller.dart';
+import 'package:sieger/features/shop/controllers/review_controller.dart';
+import 'package:sieger/features/shop/models/product_model.dart';
+import 'package:sieger/features/shop/models/product_variants_model.dart';
+import 'package:sieger/features/shop/screens/product_detail/widgets/product_meta_data.dart';
+import 'package:sieger/features/shop/screens/product_detail/widgets/product_specification.dart';
+import 'package:sieger/utils/theme/theme.dart';
 
 // ignore_for_file: avoid_print
 

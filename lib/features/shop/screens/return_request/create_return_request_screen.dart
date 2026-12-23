@@ -121,7 +121,7 @@ class _CreateReturnRequestScreenState extends State<CreateReturnRequestScreen> {
                 if (widget.order.hasCompany)
                   Text(
                     widget.order.companyLabel,
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                   ),
               ],
             ),
@@ -175,13 +175,13 @@ class _CreateReturnRequestScreenState extends State<CreateReturnRequestScreen> {
           const SizedBox(height: TSizes.xs),
           Text(
             TTexts.selectItemsToReturnText.tr,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: TColors.textSecondary),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: TColors.secondaryInk(context)),
           ),
           const SizedBox(height: TSizes.sm),
           if (widget.order.products.isEmpty)
             Text(
               TTexts.orderNoItems.tr,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
             )
           else
             Obx(() => Column(
@@ -270,7 +270,7 @@ class _CreateReturnRequestScreenState extends State<CreateReturnRequestScreen> {
           const SizedBox(height: TSizes.xs),
           Text(
             TTexts.returnPhotosHint.tr,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: TColors.textSecondary),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: TColors.secondaryInk(context)),
           ),
           const SizedBox(height: TSizes.sm),
           Row(

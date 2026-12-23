@@ -278,7 +278,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         decoration: BoxDecoration(
           color: dark ? TColors.dark : TColors.white,
           // TASARIM.md §5: gölge yok, ayrım 1px çizgi.
-          border: const Border(top: BorderSide(color: TColors.borderSecondary)),
+          border: Border(top: BorderSide(color: dark ? TColors.darkBorder : TColors.borderSecondary)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

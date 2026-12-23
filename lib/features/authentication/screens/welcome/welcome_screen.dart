@@ -31,7 +31,7 @@ class WelcomeScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: dark ? TColors.light : TColors.dark),
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: dark ? TColors.light : TColors.textPrimary),
           onPressed: () => Get.back(),
         ),
       ),
@@ -70,7 +70,7 @@ class WelcomeScreen extends StatelessWidget {
                 child: Text(
                   TTexts.shopSmartBetter.tr,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.textSecondary),
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
               ),
 
@@ -130,13 +130,13 @@ class WelcomeScreen extends StatelessWidget {
                 child: RichText(
                   text: TextSpan(
                     text: TTexts.haveAnAccount.tr,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(color: TColors.textSecondary),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(color: TColors.secondaryInk(context)),
                     children: [
                       TextSpan(
                         text: TTexts.signUp.tr,
                         recognizer: TapGestureRecognizer()..onTap = () => Get.toNamed(TRoutes.signup),
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: TColors.primary,
+                              color: TColors.primaryInk(context),
                               fontWeight: FontWeight.w600,
                             ),
                       ),

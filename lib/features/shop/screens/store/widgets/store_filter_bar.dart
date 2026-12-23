@@ -144,7 +144,7 @@ class _StoreFilterSheetState extends State<_StoreFilterSheet> {
           if (trailing != null)
             Text(
               trailing,
-              style: Theme.of(context).textTheme.labelLarge!.apply(color: TColors.primary),
+              style: Theme.of(context).textTheme.labelLarge!.apply(color: TColors.primaryInk(context)),
             ),
         ],
       ),
@@ -415,13 +415,13 @@ class _ChoiceChip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (selected) ...[
-                const Icon(Icons.check, size: 15, color: TColors.primary),
+                Icon(Icons.check, size: 15, color: TColors.primaryInk(context)),
                 const SizedBox(width: TSizes.xs + 2),
               ],
               Text(
                 label,
                 style: Theme.of(context).textTheme.labelLarge!.apply(
-                  color: selected ? TColors.primary : (dark ? TColors.light : TColors.darkerGrey),
+                  color: selected ? TColors.primaryInk(context) : (dark ? TColors.light : TColors.darkerGrey),
                   fontWeightDelta: selected ? 1 : 0,
                 ),
               ),
@@ -459,7 +459,7 @@ class _FilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = THelperFunctions.isDarkMode(context);
     final borderColor = highlighted ? TColors.primary : (dark ? TColors.darkBorder : TColors.borderPrimary);
-    final fgColor = highlighted ? TColors.primary : (dark ? TColors.light : TColors.darkerGrey);
+    final fgColor = highlighted ? TColors.primaryInk(context) : (dark ? TColors.light : TColors.darkerGrey);
 
     final icon = Icon(Iconsax.setting_4, size: 20, color: fgColor);
 

@@ -95,7 +95,7 @@ class OtpScreen extends StatelessWidget {
                             recognizer: (controller.secondsRemaining.value > 0) ? null : TapGestureRecognizer()
                               ?..onTap = () => controller.resendOTP(),
                             style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                color: (controller.secondsRemaining.value > 0) ? TColors.darkGrey : TColors.primary),
+                                color: (controller.secondsRemaining.value > 0) ? TColors.darkGrey : TColors.primaryInk(context)),
                           ),
                           if (controller.secondsRemaining.value > 0)
                             TextSpan(

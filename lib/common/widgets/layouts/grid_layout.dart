@@ -1,7 +1,7 @@
 /// İki sütunlu ürün/marka ızgarası.
 ///
 /// `mainAxisExtent` varsayılanı [TSizes.productCardHeight]: TASARIM.md §6'daki
-/// ürün kartı görselin altına başlık + fiyat + stok hapı + "sepete ekle"
+/// ürün kartı görselin altına başlık + fiyat + "sepete ekle"
 /// düğmesi koyuyor, bu yüzden referanstaki 270'lik hücre taşıyordu.
 library;
 

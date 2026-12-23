@@ -205,7 +205,7 @@ class _THomeSliderState extends State<THomeSlider> {
           textAlign: textAlign,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.headlineSmall!.apply(color: TColors.dark),
+          style: theme.textTheme.headlineSmall!.apply(color: TColors.textPrimary),
         ),
         if (slide.description != null)
           Padding(
@@ -215,7 +215,8 @@ class _THomeSliderState extends State<THomeSlider> {
               textAlign: textAlign,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelMedium,
+              // Afişin zemini iki temada da açık; yazı da temaya uymaz.
+              style: theme.textTheme.labelMedium!.apply(color: TColors.textSecondary),
             ),
           ),
         const SizedBox(height: TSizes.sm),

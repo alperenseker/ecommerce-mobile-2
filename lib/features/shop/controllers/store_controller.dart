@@ -199,6 +199,9 @@ class StoreController extends GetxController {
     return count;
   }
 
+  /// Liste arama ya da süzgeçle daraltılmış mı.
+  bool get isFiltered => searchQuery.value.trim().isNotEmpty || activeFilterCount > 0;
+
   void clearAllFilters() {
     final hadCategories = selectedCategoryIds.isNotEmpty;
     selectedCategoryIds.clear();

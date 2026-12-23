@@ -15,7 +15,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../common/widgets/products/product_cards/widgets/product_stock_badge.dart';
 import '../../../../data/repositories/authentication/authentication_repository.dart';
 import '../../../../data/repositories/product/api_products_repository.dart';
 import '../../../../data/repositories/wishlist/api_wishlist_repository.dart';
@@ -195,7 +194,7 @@ class FavouriteController extends GetxController {
         .then((all) => all.where((p) => ids.contains(p.id)).toList());
   }
 
-  /// **Stokta olan** bütün favorileri sepete atar.
+  /// **Sepete eklenebilen** bütün favorileri sepete atar.
   ///
   /// 🔴 İstekler SIRAYLA gönderilir. Aynı anda 30 istek atmak sunucuyu
   /// gereksiz zorluyor ve hata durumunda hangisinin başarısız olduğu
@@ -210,16 +209,14 @@ class FavouriteController extends GetxController {
     }
     if (isBulkAdding.value) return;
 
-    // Stok kuralının tek kaynağı `TProductStock` (stoksuz sipariş yetkisi
-    // olan bayide "stokta yok" ürün de sipariş edilebilir).
-    final addable = products.where((p) => TProductStock.resolve(p).canOrder).toList();
+    final cartController = CartController.instance;
+    final addable = products.where(cartController.isProductOrderable).toList();
     if (addable.isEmpty) {
       TLoaders.warningSnackBar(title: TTexts.ohSnap.tr, message: TTexts.noneInStock.tr);
       return;
     }
 
     isBulkAdding.value = true;
-    final cartController = CartController.instance;
     var added = 0;
 
     try {

@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'package:tstore_ecommerce_app/data/abstract/api_base_repository.dart';
+import 'package:sieger/data/abstract/api_base_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart' hide Response, FormData, MultipartFile;

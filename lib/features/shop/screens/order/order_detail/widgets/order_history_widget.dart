@@ -124,7 +124,7 @@ class _HistoryTile extends StatelessWidget {
                       const SizedBox(width: TSizes.sm),
                       Text(
                         TFormatter.formatDateAndTime(item.createdAt),
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                       ),
                     ],
                   ),
@@ -136,7 +136,7 @@ class _HistoryTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${TTexts.historyChangedBy.tr} ${item.changedByUser!.fullName}',
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                     ),
                   ],
                 ],

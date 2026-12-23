@@ -1,7 +1,9 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:t_utils/t_utils.dart';
-import 'package:tstore_ecommerce_app/data/abstract/api_base_repository.dart';
+import 'package:sieger/data/abstract/api_base_repository.dart';
+import '../../../features/shop/models/bulk_sale_model.dart';
 import '../../../features/shop/models/product_model.dart';
 import '../../../features/shop/models/product_variants_model.dart';
 import '../../../utils/constants/text_strings.dart';
@@ -372,6 +374,22 @@ class ApiProductRepository extends TApiRepositoryController<ProductModel>
     } catch (e) {
       throw TTexts.somethingWentWrong.tr;
     }
+  }
+
+  /// FAZ 49 — yayındaki toplu satış grupları, bu hesabın fiyatlarıyla.
+  /// Panelden değiştikleri için önbelleğe alınmaz. Uç bu sürümle geldi: eski
+  /// API 404 döner; hatayı çağıran yutar, mağaza grupsuz çalışır.
+  Future<List<BulkSaleGroupModel>> fetchBulkSales() async {
+    final response = await dio.get(
+      _withUserPricing('${getEndpoint()}/bulk-sales'),
+      options: Options(extra: {'no_cache': true}),
+    );
+    if (!isSuccess(response.data)) throw Exception('Failed to fetch bulk sales');
+    final rows = dataOf(response.data) as List? ?? const [];
+    return rows
+        .map((row) => BulkSaleGroupModel.fromJson(row as Map<String, dynamic>))
+        .where((group) => group.items.isNotEmpty)
+        .toList();
   }
 
   /// Fetch the Model (Design) + Color (Renk) variant tree for [productId].

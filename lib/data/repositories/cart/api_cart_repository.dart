@@ -1,11 +1,49 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Response;
 
 import '../../repositories/authentication/authentication_repository.dart';
+import '../../../features/shop/models/bulk_sale_model.dart';
 import '../../../features/shop/models/cart_item_model.dart';
 import '../../../utils/http/dio_client.dart';
+
+/// FAZ 49 — sunucu sepete yazmayı reddetti ya da istek ulaşmadı.
+///
+/// Yalnız toplu satış kullanır: neden eklenemediğini müşterinin dilinde yazmak
+/// için sunucunun koduna ihtiyacı var. Öteki sepet yolları boş liste alır.
+class CartRequestException implements Exception {
+  const CartRequestException({this.message = '', this.statusCode, this.errorCode, this.errorDetails});
+
+  factory CartRequestException.fromResponse(Response<dynamic>? response) {
+    final body = response?.data;
+    dynamic read(String pascal, String camel) => body is Map ? body[pascal] ?? body[camel] : null;
+    return CartRequestException(
+      message: (read('Message', 'message') ?? '').toString(),
+      statusCode: response?.statusCode,
+      errorCode: read('ErrorCode', 'errorCode')?.toString(),
+      errorDetails: read('ErrorDetails', 'errorDetails'),
+    );
+  }
+
+  /// Sunucunun cümlesi; ağ hatasında boş.
+  final String message;
+
+  /// HTTP durum kodu; ağ hatasında null.
+  final int? statusCode;
+  final String? errorCode;
+  final dynamic errorDetails;
+
+  /// `cart/add` reddinin sebebi, `cart/add-bulk`un kodlarıyla. Sunucu ikisini
+  /// kodsuz gönderiyor: görünmeyen ürün 404'tür, fiyatsızlık cümleden anlaşılır.
+  String? get reason {
+    if (statusCode == 404) return 'product_unavailable';
+    return errorCode ?? (message.toLowerCase().contains('fiyat') ? 'no_price' : null);
+  }
+
+  @override
+  String toString() => 'CartRequestException($statusCode, $errorCode): $message';
+}
 
 /// Sepet uçları (`Cart/...`).
 ///
@@ -75,6 +113,49 @@ class ApiCartRepository extends GetxController {
     } catch (_) {
       return [];
     }
+  }
+
+  /// FAZ 49 — toplu satış grubundan tek ürün. [addToCart]'tan farkı: reddi
+  /// yutmaz, [CartRequestException] fırlatır.
+  Future<void> addFromBulkSale({required String userId, required String productId, required int quantity}) =>
+      _postOrThrow('cart/add', {'userId': userId, 'productId': productId, 'quantity': quantity});
+
+  /// FAZ 49 — grubun seçilen ürünleri tek istekte ([quantities]: ürün kimliği →
+  /// adet). Eklenemeyenler sebebiyle sonuçta döner; hiçbiri eklenemediyse de
+  /// (400 `bulk_nothing_added`) sonuç döner. Grup yayından kalktıysa fırlatılan
+  /// [CartRequestException]'ın durum kodu 404'tür.
+  Future<BulkSaleAddResult> addBulk({
+    required String userId,
+    required String groupId,
+    required Map<String, int> quantities,
+  }) async {
+    try {
+      final data = await _postOrThrow('cart/add-bulk', {
+        'userId': userId,
+        'groupId': groupId,
+        'items': [
+          for (final entry in quantities.entries) {'productId': entry.key, 'quantity': entry.value},
+        ],
+      });
+      return BulkSaleAddResult.fromJson(data as Map<String, dynamic>);
+    } on CartRequestException catch (e) {
+      if (e.errorCode != 'bulk_nothing_added') rethrow;
+      return BulkSaleAddResult(addedCount: 0, skipped: BulkSaleSkippedLine.listFrom(e.errorDetails));
+    }
+  }
+
+  /// Sepete yazar ve yanıtın `Data`sını döner; ret ve ağ hatası
+  /// [CartRequestException] olur.
+  Future<dynamic> _postOrThrow(String path, Map<String, dynamic> body) async {
+    final Response<dynamic> response;
+    try {
+      response = await _dio.post(path, data: body, options: _authOptions);
+    } on DioException catch (e) {
+      throw CartRequestException.fromResponse(e.response);
+    }
+    final data = response.data;
+    if (data is Map<String, dynamic> && _isSuccess(data)) return _getData(data);
+    throw CartRequestException.fromResponse(response);
   }
 
   /// Sepet öğesinin miktarını günceller. Güncel CartItemModel listesini döner.

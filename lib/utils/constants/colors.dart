@@ -25,7 +25,7 @@ class TColors {
 
   // ---- ZEMİN ----
   static const Color light = Color(0xFFF5F6F8); // sayfa zemini
-  static const Color dark = Color(0xFF14161B);
+  static const Color dark = Color(0xFF1F232C); // koyu temanın sayfa zemini
   static const Color primaryBackground = Color(0xFFEEF0FE);
 
   // ---- KAP ZEMİNLERİ ----
@@ -70,10 +70,31 @@ class TColors {
   static const Color errorSoft = Color(0xFFFDECEC);
   static const Color infoSoft = Color(0xFFEAF2FD);
 
-  // ---- KARANLIK TEMA (TASARIM.md §8) ----
+  // ---- KARANLIK TEMA ----
+  // 🔴 2026-12-22'de bir ton AÇILDI (kullanıcı isteği: "çok kapalı olmuş").
+  // TASARIM.md §8'deki ilk değerler: zemin #14161B, kap #1E212A, çizgi #2A2E39,
+  // yumuşak indigo #232744.
+  static const Color darkSurface = Color(0xFF292E3A); // koyu kap
+  static const Color darkBorder = Color(0xFF3B4150); // koyu çizgi
+
   // Karanlık temada `accent` yerine bu kullanılır: açık temadaki indigo yumuşak
   // zemin (#EEF0FE) koyu zeminde okunmuyor.
-  static const Color darkSurface = Color(0xFF1E212A); // koyu kap
-  static const Color darkBorder = Color(0xFF2A2E39); // koyu çizgi
-  static const Color darkAccent = Color(0xFF232744); // koyu indigo yumuşak zemin
+  static const Color darkAccent = Color(0xFF30365E); // koyu indigo yumuşak zemin
+
+  /// Karanlık temada YAZI ve İKON olarak kullanılan indigo. [primary] koyu
+  /// kapta sönük kalıyor (kontrast 2,5 → 5,4). Dolu düğmelerin zemini iki
+  /// temada da [primary] kalır.
+  static const Color primaryOnDark = Color(0xFF929BFF);
+
+  /// Temaya göre indigo yazı/ikon rengi.
+  ///
+  /// 🔴 Yalnız koyu temada KOYULAŞAN zeminlerde kullanılır. İki temada da açık
+  /// kalan kutularda (`accent`, `infoSoft`, `warningSoft`…) [primary] kalır.
+  static Color primaryInk(BuildContext context) => _isDark(context) ? primaryOnDark : primary;
+
+  /// Temaya göre ikincil (gri) yazı rengi; koyu yazı ölçeğiyle aynı ton.
+  /// [textSecondary] koyu kapta 2,8 kontrastta kalıyor, [darkGrey] 5,2.
+  static Color secondaryInk(BuildContext context) => _isDark(context) ? darkGrey : textSecondary;
+
+  static bool _isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 }

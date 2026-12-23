@@ -177,7 +177,7 @@ class _PurchaseCardState extends State<_PurchaseCard> {
                   Icon(
                     _expanded ? Iconsax.arrow_up_2 : Iconsax.arrow_down_1,
                     size: TSizes.iconSm,
-                    color: TColors.primary,
+                    color: TColors.primaryInk(context),
                   ),
                 ],
               ),
@@ -214,7 +214,7 @@ class _PurchaseHeader extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(TSizes.md),
       decoration: BoxDecoration(
-        color: dark ? TColors.darkerGrey : TColors.lightContainer,
+        color: dark ? TColors.darkSurface : TColors.lightContainer,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(TSizes.cardRadiusMd)),
       ),
       child: Column(
@@ -222,7 +222,7 @@ class _PurchaseHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Iconsax.receipt_2, size: TSizes.iconSm, color: TColors.primary),
+              Icon(Iconsax.receipt_2, size: TSizes.iconSm, color: TColors.primaryInk(context)),
               const SizedBox(width: TSizes.sm),
               Expanded(
                 child: Text(
@@ -244,7 +244,7 @@ class _PurchaseHeader extends StatelessWidget {
               Flexible(
                 child: Text(
                   TFormatter.formatDate(group.createdAt),
-                  style: theme.textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                  style: theme.textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -328,11 +328,14 @@ class _OrderRowState extends State<_OrderRow> {
     final order = widget.order;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         // Açılan her satır üstündekinden çizgiyle ayrılır; kapalı kartta
         // hiç çizilmediği için alt çizgi yerine ÜST çizgi kullanılıyor.
         border: Border(
-          top: BorderSide(color: TColors.borderSecondary, width: TSizes.dividerHeight),
+          top: BorderSide(
+            color: THelperFunctions.isDarkMode(context) ? TColors.darkBorder : TColors.borderSecondary,
+            width: TSizes.dividerHeight,
+          ),
         ),
       ),
       child: Column(
@@ -374,7 +377,7 @@ class _OrderRowState extends State<_OrderRow> {
                       const SizedBox(width: TSizes.xs),
                       Text(
                         order.formattedOrderDate,
-                        style: theme.textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                        style: theme.textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                       ),
                       const Spacer(),
                       Text(
@@ -423,7 +426,7 @@ class _OrderRowState extends State<_OrderRow> {
                 if (items.isEmpty) {
                   return Text(
                     TTexts.orderNoItems.tr,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: TColors.textSecondary),
+                    style: theme.textTheme.bodyMedium?.copyWith(color: TColors.secondaryInk(context)),
                   );
                 }
                 return Column(children: items.map((item) => _ItemLine(item: item)).toList());
@@ -476,7 +479,7 @@ class _ItemLine extends StatelessWidget {
                 Text(item.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyLarge),
                 Text(
                   '${item.quantity} × ${TFormatter.formatCurrency(item.unitPrice)}',
-                  style: theme.textTheme.labelLarge?.copyWith(color: TColors.textSecondary),
+                  style: theme.textTheme.labelLarge?.copyWith(color: TColors.secondaryInk(context)),
                 ),
               ],
             ),
